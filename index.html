@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0c0b0e">
+<meta name="description" content="Сверни! — будущий сервис для самостоятельного исследования знакомого города. Оставь контакт, чтобы узнать о запуске в Москве.">
+<meta property="og:title" content="Сверни! — Твой город ещё не весь открыт">
+<meta property="og:description" content="Открой город по-новому. Присоединяйся к раннему доступу.">
+<title>Сверни! — Твой город ещё не весь открыт</title>
+<link rel="icon" href="assets/favicon.png" type="image/png">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="planet/planet.css">
+<link rel="stylesheet" href="dark.css">
+<link rel="stylesheet" href="cards.css">
+<link rel="stylesheet" href="planet/city-map.css">
+<link rel="stylesheet" href="planet/map-layout.css">
+<link rel="stylesheet" href="signup.css">
+<link rel="stylesheet" href="statement.css">
+<link rel="stylesheet" href="hero-illustration.css">
+<script defer src="hero-illustration.js"></script>
+<script defer src="config.js"></script>
+<script defer src="app.js"></script>
+<script defer src="reveal.js?v=bloom-1"></script>
+</head>
+<body>
+<header class="header wrap">
+  <a href="#top" class="wordmark" aria-label="Сверни! На главную">Сверни<span>!</span></a>
+  <nav aria-label="Навигация">
+    <a class="nav-link" href="#how">Прогулки</a>
+    <a class="nav-link" href="#finds">Находки</a>
+    <a class="nav-link" href="#planet-stage">Карта</a>
+    <a class="nav-link" href="#statement">О проекте</a>
+  </nav>
+  <a class="button button-small button-dark" href="#early-access">Попробовать первым</a>
+</header>
+
+<main id="top">
+  <section class="hero hero-v2 atlas-hero wrap" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <h1 id="hero-title">Открой Москву заново<br>на самостоятельных прогулках</h1>
+      <div class="atlas-actions">
+        <a class="button button-primary" href="#early-access">Получить ранний доступ</a>
+      </div>
+    </div>
+    <div class="hero-illustration" id="planet-stage">
+      <img src="assets/moscow-clean.png" alt="Иллюстрация Москвы — точечный силуэт, голубая река, кольцевые линии и семь фотографий достопримечательностей." width="1254" height="1254" fetchpriority="high" decoding="async">
+      <div class="illustration-hotspots" aria-label="Достопримечательности"></div>
+      <div class="illustration-detail" hidden role="dialog" aria-modal="false" aria-labelledby="illustration-detail-title">
+        <button class="illustration-close" type="button" aria-label="Закрыть карточку">×</button>
+        <h3 id="illustration-detail-title"></h3>
+        <p></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="statement statement-reveal" id="statement" aria-labelledby="statement-title">
+    <div class="statement-inner wrap">
+      <h2 id="statement-title" class="reveal-text">Даже знакомый город удивляет.<br>Достаточно <span class="reveal-tail"><span class="reveal-mascot" aria-hidden="true"><span class="reveal-mascot-art"><img src="assets/mascot-map-capsule.webp" alt="" loading="lazy"></span></span> свернуть.</span></h2>
+    </div>
+  </section>
+
+  <section class="how wrap" id="how" aria-labelledby="how-title">
+    <div class="section-heading">
+      <h2 id="how-title">Гуляй по-своему.</h2>
+      <p>Без экскурсий, обязательных точек и чужих маршрутов. Выбирай, куда идти, и исследуй город в&nbsp;своём темпе.</p>
+    </div>
+    <div class="promo-grid">
+      <article class="promo-card promo-task">
+        <div class="promo-task-background" aria-hidden="true"></div>
+        <img class="promo-mascot-art" src="assets/hero.webp" alt="" loading="lazy">
+        <div class="promo-copy">
+          <h3>Найди повод<br>выйти</h3>
+          <p>Выбери свободную прогулку или небольшое задание, которое поможет посмотреть на&nbsp;знакомые улицы иначе.</p>
+        </div>
+        <div class="promo-task-note" aria-label="Пример задания">
+          <span class="promo-task-icon" aria-hidden="true">↗</span>
+          <div><span>Повод на сегодня</span><b>Найди необычную деталь на фасаде</b></div>
+        </div>
+      </article>
+      <article class="promo-card promo-map">
+        <div class="promo-copy">
+          <h3>Раскрывай город</h3>
+          <p>Исследованные территории постепенно появляются на твоей личной карте. Каждый новый поворот становится частью истории.</p>
+        </div>
+        <div class="promo-map-art" aria-hidden="true">
+          <div class="promo-map-glow"></div>
+          <div class="promo-map-layer layer-back"></div>
+          <div class="promo-map-layer layer-front">
+            <img src="assets/map-reveal.webp" alt="" loading="lazy">
+          </div>
+          <div class="promo-map-note"><i></i><span>Новая территория</span></div>
+        </div>
+      </article>
+      <article class="promo-card promo-find" id="finds">
+        <div class="promo-copy">
+          <h3>Сохраняй<br>открытия</h3>
+          <p>Отмечай интересные места и детали, узнавай их историю и возвращайся к&nbsp;тому, что удалось найти.</p>
+        </div>
+        <div class="promo-gallery" aria-label="Примеры находок">
+          <div class="promo-gallery-back" aria-hidden="true"></div>
+          <figure class="promo-photo photo-a">
+            <img src="planet/find-0.webp" alt="Башня Новодевичьего монастыря" loading="lazy">
+            <figcaption>Архитектура <span aria-hidden="true">✓</span></figcaption>
+          </figure>
+          <figure class="promo-photo photo-b">
+            <img src="planet/find-1.webp" alt="Резной кирпичный фасад" loading="lazy">
+            <figcaption>Детали <span aria-hidden="true">✓</span></figcaption>
+          </figure>
+          <figure class="promo-photo photo-c">
+            <img src="planet/find-2.webp" alt="Тихий московский двор" loading="lazy">
+            <figcaption>Места <span aria-hidden="true">✓</span></figcaption>
+          </figure>
+        </div>
+      </article>
+    </div>
+    <p class="demo-caption">Иллюстрации будущих возможностей сервиса.</p>
+  </section>
+
+  <section class="signup" id="early-access" aria-labelledby="signup-title">
+    <div class="wrap signup-inner">
+      <div class="signup-copy">
+        <div class="signup-messages">
+          <p>Пойдём гулять?</p>
+          <p>Давай свернём!</p>
+          <p>А что там за углом?</p>
+        </div>
+        <span class="signup-brand wordmark" aria-hidden="true">Сверни<span>!</span></span>
+      </div>
+      <div class="signup-panel">
+        <form id="lead-form" method="post" novalidate>
+          <h2 id="signup-title">Давай свернём?</h2>
+          <p class="signup-intro">Мы готовим первый запуск в&nbsp;Москве. Оставь контакт, чтобы узнать, когда можно будет отправиться на&nbsp;прогулку со «Сверни!».</p>
+          <fieldset class="contact-options">
+            <legend>Как с тобой связаться?</legend>
+            <label class="option"><input type="radio" name="channel" value="email" checked><span>Email</span></label>
+            <label class="option"><input type="radio" name="channel" value="telegram"><span>Telegram</span></label>
+          </fieldset>
+          <label for="contact" id="contact-label" hidden>Email</label>
+          <input id="contact" class="contact-input" type="email" name="contact" autocomplete="email" placeholder="name@example.com" maxlength="120" aria-describedby="contact-error" required>
+          <span class="field-error" id="contact-error" role="alert" hidden></span>
+          <div class="honeypot" aria-hidden="true"><label>Не заполнять<input name="website" tabindex="-1" autocomplete="off"></label></div>
+          <label class="consent"><input type="checkbox" name="consent" value="yes" aria-describedby="consent-error" required><span>Согласен на обработку контакта для получения приглашения и сообщений о&nbsp;запуске «Сверни!».</span></label>
+          <span class="field-error" id="consent-error" role="alert" hidden></span>
+          <button type="submit" class="button button-dark submit">Хочу попробовать</button>
+          <div class="form-status" id="form-status" role="status" aria-live="polite" hidden></div>
+        </form>
+        <div class="success" id="success" tabindex="-1" hidden>
+          <div class="success-mark" aria-hidden="true">✓</div>
+          <h3>Ты в списке!</h3>
+          <p>Спасибо! Мы свяжемся с тобой, когда будем готовы пригласить на&nbsp;прогулку.</p>
+          <a class="success-link" href="#top">К началу страницы</a>
+        </div>
+        <div class="signup-visual" aria-hidden="true">
+          <img class="signup-heart" src="assets/signup-heart-transparent.png" alt="" loading="lazy" decoding="async">
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="footer wrap">
+  <a href="#top" class="wordmark" aria-label="Сверни! На главную">Сверни<span>!</span></a>
+  <p>Проект сервиса самостоятельного исследования города</p>
+  <span>© 2026 Сверни!</span>
+</footer>
+<iframe title="Отправка заявки" name="lead-frame" id="lead-frame" hidden></iframe>
+</body>
+</html>

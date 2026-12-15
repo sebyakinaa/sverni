@@ -1,0 +1,116 @@
+.signup .signup-inner {
+  grid-template-columns: minmax(0, .85fr) minmax(0, 2fr);
+  gap: 16px;
+  align-items: stretch;
+}
+
+.signup .signup-copy,
+.signup .signup-panel {
+  border: 0;
+  border-radius: 22px;
+  background: #f9f9fb;
+  color: #14141a;
+  padding: clamp(22px, 3vw, 40px);
+}
+
+.signup-copy { display: flex; flex-direction: column; align-items: flex-start; }
+.signup-messages {
+  display: grid;
+  gap: 12px;
+  width: 100%;
+  margin-block: auto;
+  padding-block: 16px;
+}
+.signup .signup-messages p {
+  justify-self: start;
+  margin: 0;
+  padding: 10px 15px;
+  border-radius: 22px 22px 22px 4px;
+  background: linear-gradient(145deg, #3758d5, #285dc8);
+  color: #fff;
+  font-size: clamp(13px, 1.5vw, 18px);
+  line-height: 1.3;
+}
+.signup .signup-messages p:nth-child(2) {
+  justify-self: end;
+  border-radius: 22px 22px 4px 22px;
+  background: #dce5ff;
+  color: #1b398c;
+}
+.signup-brand { margin-top: 24px; font-size: 24px; }
+.signup-panel h2 { font-size: clamp(30px, 3vw, 46px); line-height: 1.05; letter-spacing: -.06em; }
+.signup-intro { margin: 14px 0 22px; color: #474956; font-size: 14px; line-height: 1.55; }
+.signup-brand span { color: #2868e9; }
+
+.signup .signup-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .8fr);
+  gap: clamp(18px, 3vw, 38px);
+  align-items: start;
+}
+
+.signup-panel > :is(form, .success) { grid-column: 1; grid-row: 1; min-width: 0; }
+.signup-panel .option span { background: #fff; color: #242632; border-color: #b7bac5; padding-inline: 14px; }
+.signup-panel .option input:checked + span { background: #2868e9; color: #fff; border-color: #2868e9; }
+.signup-panel .contact-input { color: #14141a; background: #fff; border-color: #969aaa; }
+.signup-panel .contact-input::placeholder { color: #626674; }
+.signup-panel :is(.consent, .form-note) { color: #515461; }
+.signup-panel .field-error { color: #a52616; }
+.signup-panel .contact-input[aria-invalid=true] { border-color: #a52616; }
+.signup-panel .success-link { color: #2154b7; }
+
+.signup-visual {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: stretch;
+  min-height: 300px;
+  border-radius: 16px;
+  overflow: hidden;
+  position: relative;
+  isolation: isolate;
+  background: transparent;
+}
+
+.signup-phone {
+  position: absolute;
+  inset: 14% 14% -13%;
+  overflow: hidden;
+  border: 5px solid #131827;
+  border-radius: 30px;
+  background: #151929;
+  transform: rotate(-8deg);
+}
+
+.signup-phone::after {
+  content: "";
+  position: absolute;
+  inset: 9px 35% auto;
+  height: 9px;
+  border-radius: 20px;
+  background: #131827;
+}
+
+.signup-phone img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.signup-mascot { position: absolute; width: 55%; right: 3%; bottom: 10%; transform: rotate(9deg); }
+
+.signup-heart {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 12px;
+  transform: rotate(-16deg) scale(.92);
+}
+
+@media (max-width: 980px) {
+  .signup .signup-inner { grid-template-columns: minmax(0, 1fr); }
+  .signup-brand { display: none; }
+}
+
+@media (max-width: 580px) {
+  .signup .signup-panel { grid-template-columns: minmax(0, 1fr); }
+  .signup-visual { grid-column: 1; grid-row: 2; min-height: 0; aspect-ratio: 1.65; }
+  .signup-phone { inset: 12% 25% -60%; }
+  .signup-mascot { width: 30%; right: 12%; }
+}

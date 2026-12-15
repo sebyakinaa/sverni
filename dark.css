@@ -1,0 +1,125 @@
+/* Dark landing, matched to the supplied reference background. */
+:root {
+  --page-bg: #0c0b0e;
+  --surface: #161518;
+  --surface-raised: #201f23;
+  --text: #ffffff;
+  --muted: #b0aeb7;
+  --line: #302e34;
+  --blue: #2868e9;
+  --accent: #6e9aff;
+  --grey: #b0aeb7;
+}
+html { color-scheme: dark; background: var(--page-bg); }
+body { color: var(--text); background: var(--page-bg); }
+.header { border-color: #302e34; }
+.header .nav-link { color: #c3c1c7; }
+.header .nav-link:hover { color: white; }
+.wordmark span { color: #79a2ff; }
+.header .button-dark { color: #0c0b0e; background: #fff; }
+.header .button-dark:hover { background: #d7d7dc; }
+.button-primary { background: #2868e9; color: #fff; }
+.button-primary:hover { background: #3b79fc; }
+a:focus-visible,button:focus-visible,input:focus-visible { outline-color: #8fb3ff; }
+.hero-v2 h1 { color: white; }
+.hero-v2 h1 span { color: #79a2ff; }
+.hero-v2 .eyebrow { color: #b5b2bd; }
+.hero-v2 .hero-description { color: #b5b2bd; }
+.hero-v2 .planet-stage { background: radial-gradient(ellipse at 50% 46%, #84a8e825 0%, #527bc211 31%, transparent 62%); }
+.planet-card { background: #18171b; color: #f5f5f7; border-color: #35343b; box-shadow: 0 9px 28px #0009; }
+.planet-card:hover,.planet-card[aria-pressed=true] { border-color: #6e9aff; box-shadow: 0 9px 28px #000b; }
+.planet-card-sub { color: #aaa8b1; }
+.planet-controls button { color: #d4d6e0; background: #161519; border-color: #3e3d46; box-shadow: 0 2px 8px #0007; }
+.planet-controls button[aria-pressed=true] { color: #a8c1ff; background: #23314b; border-color: #556b9b; }
+.planet-hint { color: #b4b1b9; }
+.planet-credit { color: #a09ea8; }
+.planet-detail { background: #1e1d22; color: #fff; border-color: #47516a; box-shadow: 0 8px 35px #0009; }
+.planet-detail p { color: #c1bfca; }
+.planet-detail button { color: #fff; }
+.planet-marker { box-shadow: 0 0 0 4px #719cff3d, 0 3px 8px #0008; }
+.planet-marker:hover,.planet-marker[aria-pressed=true] { background: #131319; box-shadow: 0 0 0 6px #719cff4f; }
+#planet-world:focus-visible { outline: 2px solid #8fb3ff; outline-offset: -5px; }
+
+/* Scroll-linked statement: one thought, no mockup or extra text. */
+.statement.statement-reveal {
+  padding: 0;
+  background: var(--page-bg);
+  position: relative;
+  min-height: 176vh;
+  min-height: 176svh;
+}
+.statement-reveal .statement-inner {
+  position: sticky;
+  top: 0;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding-block: 48px;
+  text-align: center;
+}
+.statement-reveal .reveal-text {
+  width: min(100%, 1120px);
+  max-width: 1120px;
+  color: #fff;
+  font-size: clamp(36px, 5vw, 78px);
+  line-height: 1.16;
+  letter-spacing: -.059em;
+  font-weight: 700;
+  text-wrap: balance;
+}
+.reveal-word { display: inline; white-space: nowrap; }
+.reveal-active .reveal-word {
+  color: transparent;
+  background-image: linear-gradient(90deg, #ffffff 0%, #ffffff var(--word-fill, 0%), #444247 var(--word-fill, 0%), #444247 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+@supports not (background-clip: text) {
+  .reveal-active .reveal-word { color: #fff; background: none; }
+}
+@media(max-width:800px) {
+  .statement.statement-reveal { min-height: 160svh; }
+  .statement-reveal .reveal-text { font-size: clamp(31px, 6.3vw, 52px); letter-spacing: -.045em; line-height: 1.2; }
+  .statement-reveal .statement-inner { padding-block: 30px; width: calc(100% - 42px); }
+  .hero-v2 .planet-stage { background: radial-gradient(ellipse at 50% 30%, #84a8e820 0%, transparent 55%); }
+}
+@media (max-height:500px) and (orientation:landscape) {
+  .statement-reveal .statement-inner { padding-block: 20px; }
+  .statement-reveal .reveal-text { font-size: clamp(25px, 5vw, 42px); }
+}
+@media(prefers-reduced-motion:reduce) {
+  .statement.statement-reveal { min-height: auto; padding-block: clamp(72px,15vw,140px); }
+  .statement-reveal .statement-inner { position: static; min-height: auto; }
+  .reveal-active .reveal-word { color: white; background: none; -webkit-text-fill-color: white; }
+}
+
+/* Existing mechanics and their illustrative UI stay readable as light artwork. */
+.how { border-top: 1px solid #26252a; }
+.section-heading p,.feature>p { color: #bdbbc3; }
+.feature-art { border-color: #3a3942; }
+.demo-task,.demo-map,.demo-find { color: #111; color-scheme: light; }
+.demo-caption { color: #aaa8b1; }
+
+/* Existing lead form, adapted to the same dark surface. */
+.signup { color: #fff; background: var(--page-bg); border-top: 1px solid #302e34; }
+.signup-copy p { color: #c3c1ca; }
+.signup-panel { background: #17161a; border: 1px solid #34323a; color: #fff; }
+.option span { background: #1d1c21; border-color: #4b4854; color: #dddbe4; }
+.option input:checked+span { background: #2868e9; border-color: #2868e9; color: #fff; }
+.option input:focus-visible+span { outline-color: #8fb3ff; }
+.contact-input { color: #fff; background: #101014; border-color: #5a5662; }
+.contact-input::placeholder { color: #a09da9; }
+.contact-input:focus { outline-color: #8fb3ff; }
+.contact-input[aria-invalid=true] { border-color: #ff8c84; }
+.consent,.form-note { color: #bdbbc5; }
+.submit.button-dark { background: #2868e9; color: #fff; }
+.submit.button-dark:hover { background: #3b79fc; }
+.form-status { background: #26354e; color: #d5e4ff; }
+.form-status.is-error { background: #39201f; color: #ffc6c1; }
+.field-error { color: #ffaba4; }
+.success-link { color: #a4c0ff; }
+.footer { border-top: 1px solid #302e34; }
+.footer p,.footer>span { color: #aaa8b1; }

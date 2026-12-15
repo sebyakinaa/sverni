@@ -1,0 +1,49 @@
+.header,
+.how,
+.signup,
+.footer {
+  border-block-width: 0;
+}
+
+.reveal-text .reveal-mascot {
+  width: 2.45em;
+  height: 1.05em;
+  vertical-align: -.18em;
+}
+
+.reveal-text .reveal-mascot-art {
+  width: 2.95em;
+  left: -.25em;
+  top: -.25em;
+}
+
+.statement-reveal .statement-inner {
+  width: 100%;
+  padding-inline: clamp(20px, 5vw, 72px);
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.statement-reveal .statement-inner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: #83b7fa url("assets/statement-rays.png") center / cover no-repeat;
+  clip-path: circle(var(--bloom-radius, 0px) at 0% 100%);
+  will-change: clip-path;
+}
+
+.statement-reveal.reveal-active .reveal-word {
+  color: var(--bloom-ink, #fff);
+  background: none;
+  -webkit-text-fill-color: currentColor;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .statement-reveal .statement-inner::before {
+    clip-path: none;
+    will-change: auto;
+  }
+  .statement-reveal .reveal-text { color: #102748; }
+}

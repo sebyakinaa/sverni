@@ -1,0 +1,69 @@
+.atlas-stage {
+  width: min(100%, 850px);
+}
+
+.atlas-stage #planet-world {
+  position: relative;
+  inset: auto;
+  cursor: default;
+  background: transparent;
+}
+
+.atlas-stage #city-canvas {
+  mask-image: linear-gradient(180deg, #000 90%, transparent);
+}
+
+.hero.hero-v2.atlas-hero {
+  width: 100%;
+  padding-inline: 16px;
+  background: #000;
+}
+
+.hero.hero-v2.atlas-hero::before {
+  display: block;
+  width: min(91%, 1050px);
+  top: 14px;
+  border-color: #81a8f333;
+}
+
+.atlas-stage .atlas-pin {
+  width: clamp(24px, 4.8vw, 64px);
+  transform: translate(calc(-50% + var(--photo-offset, 0px)), calc(-100% - 8px));
+  box-shadow: none;
+}
+
+.atlas-stage .atlas-pin:is(:hover, :focus-visible, [aria-pressed="true"]) {
+  transform: translate(calc(-50% + var(--photo-offset, 0px)), calc(-100% - 8px)) scale(1.1);
+  box-shadow: none;
+}
+
+.atlas-pin:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.atlas-stage .atlas-pin::after { content: none; }
+
+.atlas-anchor {
+  position: absolute;
+  width: clamp(4px, .7vw, 8px);
+  aspect-ratio: 1;
+  border: 1px solid #8cb8fc;
+  border-radius: 50%;
+  background: #eff6ff;
+  transform: translate(-50%, -50%);
+  animation: pin-enter .45s both;
+  animation-delay: calc(.55s + var(--pin-index) * .06s);
+}
+
+.atlas-caption {
+  margin: 0;
+  color: #eee;
+  font-size: clamp(12px, 1.3vw, 15px);
+}
+.atlas-caption strong { color: #9dc5ff; }
+
+@media (max-width: 800px) {
+  .atlas-stage .atlas-pin { width: clamp(23px, 6.5vw, 46px); }
+  .hero.hero-v2.atlas-hero::before { top: 22%; width: 98%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .atlas-anchor { animation: none; }
+}

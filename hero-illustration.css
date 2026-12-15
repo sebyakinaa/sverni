@@ -1,0 +1,119 @@
+.hero.hero-v2.atlas-hero {
+  background: var(--page-bg);
+}
+
+.hero.hero-v2.atlas-hero::before {
+  display: none;
+}
+
+.hero-illustration {
+  position: relative;
+  width: min(100%, 1100px);
+  aspect-ratio: 1254 / 820;
+  overflow: hidden;
+  margin: 12px auto 0;
+  background: var(--page-bg);
+  isolation: isolate;
+}
+
+/* Preserve the supplied artwork's pixels and proportions, showing only
+   the illustration below the reference's headline and controls. */
+.hero-illustration img {
+  position: absolute;
+  width: 100%;
+  max-width: none;
+  height: auto;
+  left: 0;
+  top: -42.68292683%;
+  display: block;
+  mix-blend-mode: screen;
+}
+
+.hero-illustration::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(110deg,
+    transparent 34%, #75b7ff99 46%, #d0c0ff99 52%, transparent 64%);
+  background-size: 300% 100%;
+  mask-image: url("assets/moscow-clean.png");
+  mask-mode: luminance;
+  mask-size: 100% auto;
+  mask-repeat: no-repeat;
+  mask-position: center 80.64516129%;
+  mix-blend-mode: screen;
+  animation: map-shimmer 6s ease-in-out infinite;
+}
+
+@keyframes map-shimmer {
+  0%, 15% { background-position: 100% 0; opacity: 0; }
+  30%, 65% { opacity: 1; }
+  85%, 100% { background-position: 0% 0; opacity: 0; }
+}
+
+.illustration-hotspots { position: absolute; inset: 0; }
+.illustration-pin {
+  position: absolute;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border: 0;
+  padding: 0;
+  background: transparent;
+  border-radius: 50%;
+  cursor: pointer;
+  z-index: 1;
+}
+.illustration-portrait {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-image: url("assets/moscow-clean.png");
+  opacity: 0;
+  transition: transform .25s ease, opacity .2s ease;
+}
+.illustration-pin:is(:hover, :focus-visible, [aria-expanded="true"]) { z-index: 3; }
+.illustration-pin:is(:hover, :focus-visible, [aria-expanded="true"]) .illustration-portrait {
+  opacity: 1;
+  transform: scale(1.2);
+}
+.illustration-pin:focus-visible { outline: 2px solid #a6c8ff; outline-offset: 7px; }
+.illustration-label {
+  position: absolute;
+  bottom: calc(100% + 15px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 180px;
+  padding: 7px 10px;
+  border-radius: 7px;
+  background: #141a29;
+  color: #fff;
+  font-size: clamp(10px, 1.2vw, 14px);
+  line-height: 1.3;
+  opacity: 0;
+  pointer-events: none;
+}
+.illustration-pin:is(:hover, :focus-visible, [aria-expanded="true"]) .illustration-label { opacity: 1; }
+.illustration-detail {
+  position: absolute;
+  z-index: 5;
+  left: 50%;
+  top: 40%;
+  transform: translateX(-50%);
+  width: min(90%, 340px);
+  padding: 25px;
+  border: 1px solid #7d9ec67a;
+  border-radius: 16px;
+  background: #111825;
+  color: #fff;
+  text-align: left;
+  box-shadow: 0 15px 40px #000b;
+}
+.illustration-detail h3 { font-size: 19px; line-height: 1.3; padding-right: 20px; }
+.illustration-detail p { margin-top: 12px; font-size: 14px; line-height: 1.6; }
+.illustration-close { position: absolute; top: 8px; right: 8px; width: 36px; height: 36px; border: 0; border-radius: 50%; background: transparent; color: #fff; font-size: 25px; }
+@media (prefers-reduced-motion: reduce) {
+  .illustration-portrait { transition: none; }
+  .hero-illustration::after { animation: none; opacity: 0; }
+}
