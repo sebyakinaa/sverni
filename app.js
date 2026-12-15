@@ -33,6 +33,8 @@
     showStatus(msg, true);
   };
   const complete = () => {
+    if (!pending) return;
+    const confirmedRequestId = pending;
     clearTimeout(timer);
     pending = null;
     setBusy(false);
@@ -40,6 +42,11 @@
     form.hidden = true;
     success.hidden = false;
     success.focus({preventScroll: true});
+    try {
+      window.SverniAnalytics?.leadSaved(confirmedRequestId);
+    } catch {
+      // A blocked or broken advertising script must not affect a saved lead.
+    }
   };
   function updateContact(reset = false) {
     const telegram = getChannel() === 'telegram';
@@ -109,9 +116,7 @@
       consent: 'yes',
       website: form.elements.website.value,
       source: 'sverni-landing',
-      utm_source: new URLSearchParams(location.search).get('utm_source') || '',
-      utm_medium: new URLSearchParams(location.search).get('utm_medium') || '',
-      utm_campaign: new URLSearchParams(location.search).get('utm_campaign') || ''
+      ...(window.SverniAttribution?.getFields() || {})
     };
     // Не храним персональные данные в localStorage; запись должна быть подтверждена сервером.
     pending = globalThis.crypto?.randomUUID?.() || Date.now().toString(36) + Math.random().toString(36).slice(2);
