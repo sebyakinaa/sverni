@@ -4,7 +4,7 @@
 // Без URL форма не объявляет, что заявка отправлена.
 window.SVERNI_CONFIG = {
   provider: "google-sheets",
-  endpoint: "",
+  endpoint: "https://script.google.com/macros/s/AKfycbxSRSz2Iyag2cfHeNZjQbWNqx6oHaQBa-MuCKdKOJnfoxuzDv2DppcexloXinRgrdZQ-Q/exec",
   // Поменяйте на "email" или "telegram", если нужен только один тип контакта.
   contactMode: "both"
 };
