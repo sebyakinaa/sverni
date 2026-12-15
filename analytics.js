@@ -8,6 +8,7 @@
       window.SverniAnalytics) return;
 
   const pixelId = '3829420';
+  const debug = new URLSearchParams(location.search).get('vk_debug') === '1';
   const confirmedSubmissions = new Set();
   const handledClicks = new WeakSet();
   const pageUrl = location.origin + location.pathname;
@@ -23,7 +24,9 @@
     try {
       const queue = window._tmr || (window._tmr = []);
       // Explicit URLs omit query parameters and fragments that may contain PII.
-      queue.push({ ...event, url: pageUrl, referrer });
+      const hit = { ...event, url: pageUrl, referrer };
+      queue.push(hit);
+      if (debug) console.info('[Сверни VK]', JSON.stringify(hit));
     } catch {
       // Analytics failures must never interrupt navigation or form submission.
     }
