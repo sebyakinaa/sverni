@@ -14,6 +14,6 @@
  function updateControl(){control.textContent=paused?'Продолжить показ':'Приостановить';control.setAttribute('aria-pressed',String(paused));section.classList.toggle('is-paused',paused);}
  control.addEventListener('click',()=>{paused=!paused;updateControl();schedule();});
  new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;section.classList.toggle('is-paused',paused||!visible);schedule();},{threshold:.25}).observe(section);
- new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('is-visible');}),{threshold:.15}).observe(document.querySelector('.about'));
+ 
  document.addEventListener('visibilitychange',schedule);paint();updateControl();
 })();
