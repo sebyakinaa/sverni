@@ -1,183 +1,614 @@
-<!doctype html>
-<html lang="ru">
-<head>
-<!-- Yandex.Metrika -->
-<script>
-  if (location.origin === 'https://sebyakinaa.github.io' && /^\/sverni\/(?:index\.html)?$/.test(location.pathname)) {
-    (function(m,e,t,r,i,k,a){
-      m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
-      m[i].l=1*new Date();
-      for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r)return;}
-      k=e.createElement(t);a=e.getElementsByTagName(t)[0];k.async=1;k.src=r;a.parentNode.insertBefore(k,a);
-    })(window,document,'script','https://mc.yandex.ru/metrika/tag.js?id=115117114','ym');
-    ym(115117114,'init',{ssr:true,clickmap:true,accurateTrackBounce:true,trackLinks:true,webvisor:false,url:location.origin+location.pathname});
-  }
-</script>
-<!-- /Yandex.Metrika -->
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0c0b0e">
-<meta name="description" content="Сверни! — будущий сервис для самостоятельного исследования знакомого города. Оставь контакт, чтобы узнать о запуске в Москве.">
-<meta property="og:title" content="Сверни! — Твой город ещё не весь открыт">
-<meta property="og:description" content="Открой город по-новому. Присоединяйся к раннему доступу.">
-<title>Сверни! — Твой город ещё не весь открыт</title>
-<link rel="icon" href="assets/favicon.png" type="image/png">
-<link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="planet/planet.css">
-<link rel="stylesheet" href="dark.css">
-<link rel="stylesheet" href="cards.css">
-<link rel="stylesheet" href="planet/city-map.css">
-<link rel="stylesheet" href="planet/map-layout.css">
-<link rel="stylesheet" href="signup.css">
-<link rel="stylesheet" href="statement.css">
-<link rel="stylesheet" href="hero-illustration.css">
-<script defer src="hero-illustration.js"></script>
-<script defer src="config.js"></script>
-<script defer src="attribution.js?v=vk-3829420"></script>
-<script defer src="analytics.js?v=vk-3829420-2"></script>
-<script defer src="app.js?v=vk-3829420"></script>
-<script defer src="reveal.js?v=bloom-1"></script>
-</head>
-<body>
-<header class="header wrap">
-  <a href="#top" class="wordmark" aria-label="Сверни! На главную">Сверни<span>!</span></a>
-  <nav aria-label="Навигация">
-    <a class="nav-link" href="#how">Прогулки</a>
-    <a class="nav-link" href="#finds">Находки</a>
-    <a class="nav-link" href="#planet-stage">Карта</a>
-    <a class="nav-link" href="#statement">О проекте</a>
-  </nav>
-  <a class="button button-small button-dark" href="#early-access">Попробовать первым</a>
-</header>
-
-<main id="top">
-  <section class="hero hero-v2 atlas-hero wrap" aria-labelledby="hero-title">
-    <div class="hero-copy">
-      <h1 id="hero-title">Открой Москву заново<br>на самостоятельных прогулках</h1>
-      <div class="atlas-actions">
-        <a class="button button-primary" href="#early-access">Получить ранний доступ</a>
-      </div>
-    </div>
-    <div class="hero-illustration" id="planet-stage">
-      <img src="assets/moscow-clean.png" alt="Иллюстрация Москвы — точечный силуэт, голубая река, кольцевые линии и семь фотографий достопримечательностей." width="1254" height="1254" fetchpriority="high" decoding="async">
-      <div class="illustration-hotspots" aria-label="Достопримечательности"></div>
-      <div class="illustration-detail" hidden role="dialog" aria-modal="false" aria-labelledby="illustration-detail-title">
-        <button class="illustration-close" type="button" aria-label="Закрыть карточку">×</button>
-        <h3 id="illustration-detail-title"></h3>
-        <p></p>
-      </div>
-    </div>
-  </section>
-
-  <section class="statement statement-reveal" id="statement" aria-labelledby="statement-title">
-    <div class="statement-inner wrap">
-      <h2 id="statement-title" class="reveal-text">Даже знакомый город удивляет.<br>Достаточно <span class="reveal-tail"><span class="reveal-mascot" aria-hidden="true"><span class="reveal-mascot-art"><img src="assets/mascot-map-capsule.webp" alt="" loading="lazy"></span></span> свернуть.</span></h2>
-    </div>
-  </section>
-
-  <section class="how wrap" id="how" aria-labelledby="how-title">
-    <div class="section-heading">
-      <h2 id="how-title">Гуляй по-своему.</h2>
-      <p>Без экскурсий, обязательных точек и чужих маршрутов. Выбирай, куда идти, и исследуй город в&nbsp;своём темпе.</p>
-    </div>
-    <div class="promo-grid">
-      <article class="promo-card promo-task">
-        <div class="promo-task-background" aria-hidden="true"></div>
-        <img class="promo-mascot-art" src="assets/hero.webp" alt="" loading="lazy">
-        <div class="promo-copy">
-          <h3>Найди повод<br>выйти</h3>
-          <p>Выбери свободную прогулку или небольшое задание, которое поможет посмотреть на&nbsp;знакомые улицы иначе.</p>
-        </div>
-        <div class="promo-task-note" aria-label="Пример задания">
-          <span class="promo-task-icon" aria-hidden="true">↗</span>
-          <div><span>Повод на сегодня</span><b>Найди необычную деталь на фасаде</b></div>
-        </div>
-      </article>
-      <article class="promo-card promo-map">
-        <div class="promo-copy">
-          <h3>Раскрывай город</h3>
-          <p>Исследованные территории постепенно появляются на твоей личной карте. Каждый новый поворот становится частью истории.</p>
-        </div>
-        <div class="promo-map-art" aria-hidden="true">
-          <div class="promo-map-glow"></div>
-          <div class="promo-map-layer layer-back"></div>
-          <div class="promo-map-layer layer-front">
-            <img src="assets/map-reveal.webp" alt="" loading="lazy">
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#007ffd"><title>Сверни! — Открывай новое</title><meta name="description" content="Исследуй город в своём темпе, раскрывай неизвестные находки и собирай свою коллекцию открытий."><link rel="stylesheet" href="landing.css?v=4"><script defer src="config.js"></script><script defer src="attribution.js"></script><script defer src="analytics.js"></script><script defer src="app.js"></script><script defer src="landing-motion.js?v=clean-1"></script></head><body><a class="skip" href="#about">К содержанию</a><section class="hero" id="main"><header class="header wrap"><a class="brand" href="#main" aria-label="Сверни — на главную"><img src="assets/hero-figma-logo.svg" alt="Сверни!" width="110" height="24"></a><nav aria-label="Главная навигация"><a href="#about">О сервисе</a><a href="#story">Как это работает</a><a href="#finds">Твои открытия</a></nav><a class="header-cta" href="#early-access">Узнать о запуске</a></header><div class="hero-center wrap"><h1>Открывай новое там,<br>где всё кажется<br>знакомым</h1><p>Находи неизвестные места и детали города,<br>исследуй улицы в своём темпе и собирай<br>собственную коллекцию открытий.</p><a class="button" href="#early-access">Узнать о запуске</a></div></section><main><section class="about wrap" id="about"><h2>Даже знакомый город удивляет.<br>Достаточно свернуть</h2><p>За привычными фасадами — истории, которых ты ещё не знаешь.</p><img class="city" src="assets/new-brand/city.png" alt="Городские здания с розовой лентой" loading="lazy"></section><section class="walk" id="story"><div class="story-grid wrap"><div class="story-copy"><span class="section-label">Одна прогулка — новое открытие</span><h2>Город раскрывается,<br>пока ты идёшь</h2><p class="cap2" id="demo-caption">На главной — находки рядом с тобой</p><div class="film-progress" aria-hidden="true"><i></i><i></i><i></i><i></i></div><button class="film-pause" type="button" aria-pressed="false">Приостановить</button></div><div class="film-phone" aria-label="Автоматическая демонстрация актуальных экранов приложения"><div class="film-frame" data-scene="0" style="--design-width:870;--design-height:1882.769"><div class="design-root" style="width:870px;height:1882.769px;transform:scale(0.39080459770114945)"><div style="align-content:stretch;display:flex;flex-direction:column;align-items:flex-start;position:relative;width:100%;height:100%" data-node-id="1387:12166" data-name="B01 · Главная">
+      <div style="background-color:#fff;height:1882.769px;overflow:hidden;position:relative;flex-shrink:0;width:870px" data-node-id="1387:12167" data-name="Главная · 390 × 844">
+        <div style="position:absolute;align-content:stretch;display:flex;flex-direction:column;align-items:center;justify-content:center;left:50%;padding-bottom:25.97px;padding-top:30.299px;top:0px;width:870px;transform:translate(-50%,0) rotate(0deg)" data-node-id="1387:12168" data-name="Status Bar · iOS">
+          <div style="height:77.91px;position:relative;flex-shrink:0;width:100%" data-node-id="I1387:12168;1748:6230" data-name="Statusbar">
+            <div style="position:absolute;height:29.577px;right:75.75px;top:calc(50% + 0.77px);width:169.513px;transform:translate(0,-50%) rotate(0deg)" data-node-id="I1387:12168;1748:6231" data-name="Status/Pro">
+              <img alt="" style="position:absolute;display:block;inset:0px;max-width:none;width:100%;height:100%" src="assets/figma-current/c73b2a4eeb231d09.svg" />
+            </div>
+            <div style="position:absolute;background-color:#18191b;height:77.91px;left:50%;border-radius:38.955px;top:calc(50% + 0.04px);width:268.358px;transform:translate(-50%,-50%) rotate(0deg)" data-node-id="I1387:12168;1748:6232" data-name="Dynamic Island" ></div>
+            <p style="word-break:break-word;position:absolute;font-family:Onest,Arial,sans-serif;line-height:normal;left:166.64px;font-style:normal;font-size:36.791px;color:#000;text-align:center;top:calc(50% - 20.88px);letter-spacing:-0.8657px;width:264.03px;transform:translate(-50%,0) rotate(0deg)" data-node-id="I1387:12168;1748:6233">
+              9:41
+            </p>
           </div>
-          <div class="promo-map-note"><i></i><span>Новая территория</span></div>
         </div>
-      </article>
-      <article class="promo-card promo-find" id="finds">
-        <div class="promo-copy">
-          <h3>Сохраняй<br>открытия</h3>
-          <p>Отмечай интересные места и детали, узнавай их историю и возвращайся к&nbsp;тому, что удалось найти.</p>
+        <div style="position:absolute;align-content:stretch;display:flex;flex-direction:column;gap:31.231px;align-items:flex-start;left:44.62px;overflow:hidden;top:142.77px;width:780.769px" data-node-id="1387:12169" data-name="Контент · Главная">
+          <div style="align-content:stretch;display:flex;flex-direction:column;gap:17.846px;align-items:flex-start;overflow:hidden;position:relative;flex-shrink:0" data-node-id="1387:12170" data-name="Шапка · вопрос и район">
+            <p style="word-break:break-word;font-family:Onest,Arial,sans-serif;font-weight:600;line-height:80.308px;position:relative;flex-shrink:0;color:#1e2330;font-size:62.462px;letter-spacing:-2%;white-space:nowrap" data-node-id="1387:12171">
+              Куда свернём сегодня?
+            </p>
+            <div style="background-color:#eaf3ff;align-content:stretch;display:flex;gap:17.846px;height:89.231px;align-items:center;overflow:hidden;padding-left:13.385px;padding-right:26.769px;position:relative;border-radius:44.615px;flex-shrink:0" data-node-id="1387:12172" data-name="Локация · сменить (→ L01)">
+              <div style="background-color:#3693ff;overflow:hidden;position:relative;border-radius:35.692px;flex-shrink:0;width:62.462px;height:62.462px" data-node-id="1387:12173" data-name="pin">
+                <div style="position:absolute;left:13.38px;width:35.692px;height:35.692px;top:13.38px" data-node-id="1387:12174" data-name="icon">
+                  <img alt="" style="position:absolute;display:block;inset:0px;max-width:none;width:100%;height:100%" src="assets/figma-current/999ace36c1f66f2a.svg" />
+                </div>
+              </div>
+              <p style="word-break:break-word;font-family:Onest,Arial,sans-serif;font-weight:600;line-height:normal;position:relative;flex-shrink:0;color:#1e2330;font-size:33.462px;white-space:nowrap" data-node-id="1387:12177">
+                Басманный район, Москва
+              </p>
+              <div style="position:relative;flex-shrink:0;width:35.692px;height:35.692px" data-node-id="1387:12178" data-name="icon">
+                <img alt="" style="position:absolute;display:block;inset:0px;max-width:none;width:100%;height:100%" src="assets/figma-current/34895ee837954abe.svg" />
+              </div>
+            </div>
+          </div>
+          <div data-node-id="1387:12180" data-name="Герой · 5 находок рядом" style="height:499.692px;overflow:hidden;position:relative;border-radius:62.462px;flex-shrink:0;width:780.769px;background-image:linear-gradient(154.35899285611845deg, rgb(22, 119, 237) 14.286%, rgb(100, 184, 255) 85.714%)">
+            <div style="position:absolute;height:669.231px;left:0px;top:49.08px;width:780.769px" data-node-id="1387:12181" data-name="Лента" ></div>
+            <div style="position:absolute;left:401.54px;width:423.846px;height:423.846px;top:17.85px" data-node-id="1387:12182" data-name="Свечение">
+              <div style="position:absolute;inset:-140.53%">
+                <img alt="" style="display:block;max-width:none;width:100%;height:100%" src="assets/figma-current/8cbde5d7de568a89.svg" />
+              </div>
+            </div>
+            <div style="position:absolute;height:499.692px;left:156.15px;top:0px;width:888.738px" data-node-id="1387:12183" data-name="3D · голубь с лупой">
+              <img alt="" style="position:absolute;inset:0px;max-width:none;object-fit:cover;pointer-events:none;width:100%;height:100%" src="assets/figma-current/3dddbdeaa9974b40.png" />
+            </div>
+            <div style="word-break:break-word;position:absolute;font-family:Onest,Arial,sans-serif;font-weight:700;line-height:0;left:44.62px;font-size:71.385px;color:#fff;top:42.38px;letter-spacing:-2%;width:459.538px" data-node-id="1387:12184">
+              <p style="line-height:73.615px;margin-bottom:0">5 находок</p>
+              <p style="line-height:73.615px">рядом</p>
+            </div>
+            <div style="word-break:break-word;position:absolute;align-content:stretch;display:flex;flex-direction:column;gap:4.462px;align-items:flex-start;line-height:normal;left:44.62px;overflow:hidden;top:214.15px;white-space:nowrap" data-node-id="1387:12193" data-name="До ближайшей находки">
+              <p style="font-family:Onest,Arial,sans-serif;font-weight:500;position:relative;flex-shrink:0;color:#ffffffe6;font-size:29px" data-node-id="1387:12194">
+                До ближайшей
+              </p>
+              <p style="font-family:Onest,Arial,sans-serif;font-weight:600;position:relative;flex-shrink:0;font-size:44.615px;color:#fff" data-node-id="1387:12195">
+                350 м
+              </p>
+            </div>
+            <div style="position:absolute;background-color:#fff;align-content:stretch;display:flex;height:107.077px;align-items:center;justify-content:center;left:35.69px;overflow:hidden;border-radius:53.538px;top:356.92px;width:709.385px" data-node-id="1387:12196" data-name="Button / Начать прогулку (→ B02)">
+              <p style="word-break:break-word;font-family:Onest,Arial,sans-serif;font-weight:600;line-height:normal;position:relative;flex-shrink:0;color:#1469df;font-size:35.692px;white-space:nowrap" data-node-id="1387:12197">
+                Начать прогулку
+              </p>
+            </div>
+          </div>
+          <div style="background-color:#e2efff;height:365.846px;overflow:hidden;position:relative;border-radius:53.538px;flex-shrink:0;width:780.769px" data-node-id="1387:12198" data-name="Задание недели · Охотники за деталями — новая композиция">
+            <p style="word-break:break-word;position:absolute;font-family:Onest,Arial,sans-serif;font-weight:500;line-height:normal;left:35.69px;color:#3564a2;font-size:29px;top:31.23px;white-space:nowrap" data-node-id="1387:12203">
+              Задание недели
+            </p>
+            <p style="word-break:break-word;position:absolute;font-family:Onest,Arial,sans-serif;font-weight:700;line-height:60.231px;left:35.69px;color:#1e2330;font-size:49.077px;top:87px;letter-spacing:-2%;white-space:nowrap" data-node-id="1387:12204">
+              Охотники за деталями
+            </p>
+            <p style="word-break:break-word;position:absolute;font-family:Onest,Arial,sans-serif;font-weight:500;line-height:normal;left:35.69px;color:#56677e;font-size:29px;top:180.69px;white-space:nowrap" data-node-id="1387:12221">
+              3 из 5 деталей
+            </p>
+            <div style="position:absolute;background-color:#d6e8ff;align-content:stretch;display:flex;gap:8.923px;height:53.538px;align-items:center;left:526.46px;overflow:hidden;padding-left:17.846px;padding-right:22.308px;border-radius:26.769px;top:22.31px" data-node-id="1387:12222" data-name="Срок">
+              <div style="position:relative;flex-shrink:0;width:31.231px;height:31.231px" data-node-id="1387:12223" data-name="icon">
+                <img alt="" style="position:absolute;display:block;inset:0px;max-width:none;width:100%;height:100%" src="assets/figma-current/a04229ac752c5436.svg" />
+              </div>
+              <p style="word-break:break-word;font-family:Onest,Arial,sans-serif;font-weight:600;line-height:normal;position:relative;flex-shrink:0;color:#245dad;font-size:26.769px;white-space:nowrap" data-node-id="1387:12226">
+                ещё 4 дня
+              </p>
+            </div>
+            <div style="position:absolute;background-color:#fff;align-content:stretch;display:flex;height:89.231px;align-items:center;justify-content:space-between;left:35.69px;overflow:hidden;padding-left:31.231px;padding-right:31.231px;border-radius:44.615px;top:240.92px;width:709.385px" data-node-id="1387:12227" data-name="Button / Продолжить задание (→ D04)">
+              <p style="word-break:break-word;font-family:Onest,Arial,sans-serif;font-weight:600;line-height:normal;position:relative;flex-shrink:0;color:#1469df;font-size:33.462px;white-space:nowrap" data-node-id="1387:12228">
+                Продолжить задание
+              </p>
+              <div style="display:flex;align-items:center;justify-content:center;position:relative;flex-shrink:0;width:35.692px;height:35.692px" data-node-id="1387:12229">
+                <div style="flex:none;transform:translate(0,0) rotate(-90deg)">
+                  <div style="position:relative;width:35.692px;height:35.692px" data-name="icon">
+                    <img alt="" style="position:absolute;display:block;inset:0px;max-width:none;width:100%;height:100%" src="assets/figma-current/1389718d4c915943.svg" />
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div style="position:absolute;align-content:stretch;display:flex;gap:11.154px;align-items:flex-start;left:312.31px;overflow:hidden;top:191.85px" data-node-id="1387:12231" data-name="Прогресс · пять деталей">
+              <div style="background-color:#f94e8f;height:15.615px;position:relative;border-radius:7.808px;flex-shrink:0;width:78.077px" data-node-id="1387:12232" data-name="Найдено 1" ></div>
+              <div style="background-color:#f94e8f;height:15.615px;position:relative;border-radius:7.808px;flex-shrink:0;width:78.077px" data-node-id="1387:12233" data-name="Найдено 2" ></div>
+              <div style="background-color:#f94e8f;height:15.615px;position:relative;border-radius:7.808px;flex-shrink:0;width:78.077px" data-node-id="1387:12234" data-name="Найдено 3" ></div>
+              <div style="background-color:#c6dbf5;height:15.615px;position:relative;border-radius:7.808px;flex-shrink:0;width:78.077px" data-node-id="1387:12235" data-name="Не найдено 4" ></div>
+              <div style="background-color:#c6dbf5;height:15.615px;position:relative;border-radius:7.808px;flex-shrink:0;width:78.077px" data-node-id="1387:12236" data-name="Не найдено 5" ></div>
+            </div>
+          </div>
+          <div style="align-content:stretch;display:flex;flex-direction:column;gap:22.308px;align-items:flex-start;overflow:hidden;position:relative;flex-shrink:0" data-node-id="1387:12237" data-name="Мои открытия">
+            <p style="word-break:break-word;font-family:Onest,Arial,sans-serif;font-weight:600;line-height:normal;position:relative;flex-shrink:0;color:#1e2330;font-size:46.846px;white-space:nowrap" data-node-id="1387:12238">
+              Мои открытия
+            </p>
+            <div style="align-content:stretch;display:flex;gap:26.769px;align-items:flex-start;overflow:hidden;position:relative;flex-shrink:0" data-node-id="1387:12239" data-name="Статистика · две карточки">
+              <div style="background-color:#fce7f1;height:245.385px;overflow:hidden;position:relative;border-radius:49.077px;flex-shrink:0;width:377px" data-node-id="1387:12240" data-name="Стат · находки (→ C05)">
+                <p style="word-break:break-word;position:absolute;font-family:Onest,Arial,sans-serif;font-weight:700;line-height:93.692px;left:26.77px;color:#fd8bb7;font-size:89.231px;top:93.69px;white-space:nowrap" data-node-id="1387:12241">
+                  24
+                </p>
+                <p style="word-break:break-word;position:absolute;font-family:Onest,Arial,sans-serif;font-weight:500;line-height:normal;left:26.77px;color:#1e2330;font-size:31.231px;top:178.46px;white-space:nowrap" data-node-id="1387:12242">
+                  находки
+                </p>
+                <div style="position:absolute;height:211.923px;left:158.38px;top:6.69px;width:218.615px" data-node-id="1387:12243" data-name="3D">
+                  <div style="position:absolute;inset:0px;overflow:hidden;pointer-events:none">
+                    <img alt="" style="position:absolute;height:211.57%;left:-204.27%;max-width:none;top:-102.48%;width:312.2%" src="assets/figma-current/f27283d2a0d127cc.png" />
+                  </div>
+                </div>
+              </div>
+              <div style="background-color:#fff2d3;height:245.385px;overflow:hidden;position:relative;border-radius:49.077px;flex-shrink:0;width:377px" data-node-id="1387:12244" data-name="Стат · прогулки (→ E02)">
+                <p style="word-break:break-word;position:absolute;font-family:Onest,Arial,sans-serif;font-weight:700;line-height:93.692px;left:26.77px;color:#f8bd47;font-size:89.231px;top:93.69px;white-space:nowrap" data-node-id="1387:12245">
+                  8
+                </p>
+                <p style="word-break:break-word;position:absolute;font-family:Onest,Arial,sans-serif;font-weight:500;line-height:normal;left:26.77px;color:#1e2330;font-size:31.231px;top:178.46px;white-space:nowrap" data-node-id="1387:12246">
+                  прогулок
+                </p>
+                <div style="position:absolute;display:flex;height:275.213px;align-items:center;justify-content:center;left:107.07px;top:-33.46px;width:328.429px" data-node-id="1387:12247">
+                  <div style="flex:none;transform:translate(0,0) rotate(23.97deg)">
+                    <div style="height:176.231px;position:relative;width:281.077px" data-name="3D">
+                      <div style="position:absolute;inset:0px;overflow:hidden;pointer-events:none">
+                        <img alt="" style="position:absolute;height:272.34%;left:-148.26%;max-width:none;top:-26.6%;width:254.73%" src="assets/figma-current/f27283d2a0d127cc.png" />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
-        <div class="promo-gallery" aria-label="Примеры находок">
-          <div class="promo-gallery-back" aria-hidden="true"></div>
-          <figure class="promo-photo photo-a">
-            <img src="planet/find-0.webp" alt="Башня Новодевичьего монастыря" loading="lazy">
-            <figcaption>Архитектура <span aria-hidden="true">✓</span></figcaption>
-          </figure>
-          <figure class="promo-photo photo-b">
-            <img src="planet/find-1.webp" alt="Резной кирпичный фасад" loading="lazy">
-            <figcaption>Детали <span aria-hidden="true">✓</span></figcaption>
-          </figure>
-          <figure class="promo-photo photo-c">
-            <img src="planet/find-2.webp" alt="Тихий московский двор" loading="lazy">
-            <figcaption>Места <span aria-hidden="true">✓</span></figcaption>
-          </figure>
+        <div style="position:absolute;background-color:#fffffff7;border-color:#dfe8f0;border-width:2.231px;border-style:solid;height:151.692px;left:35.69px;border-radius:75.846px;top:1686.46px;width:798.615px" data-node-id="1387:12248" data-name="Island / Главная">
+          <div style="position:absolute;background-color:#eaf3ff;height:129.385px;left:15.62px;border-radius:60.231px;top:8.92px;width:191.846px" data-node-id="1387:12249" data-name="Tab / Главная">
+            <div style="position:absolute;left:69.15px;width:53.538px;height:53.538px;top:15.62px" data-node-id="1387:12250" data-name="Huge-icon">
+              <img alt="" style="position:absolute;display:block;inset:0px;max-width:none;width:100%;height:100%" src="assets/figma-current/251469320fe09df5.svg" />
+            </div>
+            <p style="word-break:break-word;position:absolute;font-family:Onest,Arial,sans-serif;font-weight:600;height:33.127px;line-height:normal;left:95.92px;color:#1469df;font-size:24.538px;text-align:center;top:75.85px;width:191.846px;transform:translate(-50%,0) rotate(0deg)" data-node-id="1387:12251">
+              Главная
+            </p>
+          </div>
+          <div style="position:absolute;height:129.385px;left:207.46px;border-radius:60.231px;top:8.92px;width:191.846px" data-node-id="1387:12252" data-name="Tab / Карта">
+            <div style="position:absolute;left:69.15px;width:53.538px;height:53.538px;top:15.62px" data-node-id="1387:12253" data-name="Huge-icon">
+              <img alt="" style="position:absolute;display:block;inset:0px;max-width:none;width:100%;height:100%" src="assets/figma-current/4bb2d44d3a7a1414.svg" />
+            </div>
+            <p style="word-break:break-word;position:absolute;font-family:Onest,Arial,sans-serif;font-weight:500;height:33.127px;line-height:normal;left:95.92px;color:#6c7689;font-size:24.538px;text-align:center;top:75.85px;width:191.846px;transform:translate(-50%,0) rotate(0deg)" data-node-id="1387:12254">
+              Карта
+            </p>
+          </div>
+          <div style="position:absolute;height:129.385px;left:399.31px;border-radius:60.231px;top:8.92px;width:191.846px" data-node-id="1387:12255" data-name="Tab / Задания">
+            <div style="position:absolute;left:69.15px;width:53.538px;height:53.538px;top:15.62px" data-node-id="1387:12256" data-name="Huge-icon">
+              <img alt="" style="position:absolute;display:block;inset:0px;max-width:none;width:100%;height:100%" src="assets/figma-current/e40ff89fe14a3162.svg" />
+            </div>
+            <p style="word-break:break-word;position:absolute;font-family:Onest,Arial,sans-serif;font-weight:500;height:33.127px;line-height:normal;left:95.92px;color:#6c7689;font-size:24.538px;text-align:center;top:75.85px;width:191.846px;transform:translate(-50%,0) rotate(0deg)" data-node-id="1387:12257">
+              Задания
+            </p>
+          </div>
+          <div style="position:absolute;height:129.385px;left:591.15px;border-radius:60.231px;top:8.92px;width:191.846px" data-node-id="1387:12258" data-name="Tab / Профиль">
+            <div style="position:absolute;left:69.15px;width:53.538px;height:53.538px;top:15.62px" data-node-id="1387:12259" data-name="Huge-icon">
+              <img alt="" style="position:absolute;display:block;inset:0px;max-width:none;width:100%;height:100%" src="assets/figma-current/1fddf27a3e0dada8.svg" />
+            </div>
+            <p style="word-break:break-word;position:absolute;font-family:Onest,Arial,sans-serif;font-weight:500;height:33.127px;line-height:normal;left:95.92px;color:#6c7689;font-size:24.538px;text-align:center;top:75.85px;width:191.846px;transform:translate(-50%,0) rotate(0deg)" data-node-id="1387:12260">
+              Профиль
+            </p>
+          </div>
         </div>
-      </article>
-    </div>
-    <p class="demo-caption">Иллюстрации будущих возможностей сервиса.</p>
-  </section>
-
-  <section class="signup" id="early-access" aria-labelledby="signup-title">
-    <div class="wrap signup-inner">
-      <div class="signup-copy">
-        <div class="signup-messages">
-          <p>Пойдём гулять?</p>
-          <p>Давай свернём!</p>
-          <p>А что там за углом?</p>
-        </div>
-        <span class="signup-brand wordmark" aria-hidden="true">Сверни<span>!</span></span>
+        <div style="position:absolute;background-color:#1e2330;height:11.154px;left:285.54px;border-radius:6.692px;top:1860.46px;width:298.923px" data-node-id="1387:12261" data-name="Home Indicator" ></div>
       </div>
-      <div class="signup-panel">
-        <form id="lead-form" method="post" novalidate>
-          <h2 id="signup-title">Давай свернём?</h2>
-          <p class="signup-intro">Мы готовим первый запуск в&nbsp;Москве. Оставь контакт, чтобы узнать, когда можно будет отправиться на&nbsp;прогулку со «Сверни!».</p>
-          <fieldset class="contact-options">
-            <legend>Как с тобой связаться?</legend>
+    </div></div></div>
+<div class="film-frame" data-scene="1" style="--design-width:547.571;--design-height:1185"><div class="design-root" style="width:547.571px;height:1185px;transform:scale(0.6209240445531264)"><div style="background-color:#e2eefb;position:relative;width:100%;height:100%" data-node-id="1449:14142" data-name="Прогулка · Посмотри наверх">
+      <div style="position:absolute;height:2301.228px;left:-652px;top:0px;width:1851.563px" data-node-id="1449:14143" data-name="Карта">
+        <img alt="" style="position:absolute;display:block;inset:0px;max-width:none;width:100%;height:100%" src="assets/figma-current/21343c93eeb3aef1.svg" />
+      </div>
+      <div style="position:absolute;left:300.46px;width:123.555px;height:123.555px;top:438.06px" data-node-id="1449:14188" data-name="Ellipse">
+        <img alt="" style="position:absolute;display:block;inset:0px;max-width:none;width:100%;height:100%" src="assets/figma-current/fcecf9ef06386e34.svg" />
+      </div>
+      <div style="position:absolute;left:348.2px;width:28.081px;height:28.081px;top:485.79px" data-node-id="1449:14191" data-name="Я здесь">
+        <div style="position:absolute;inset:-30% -40% -50% -40%">
+          <img alt="" style="display:block;max-width:none;width:100%;height:100%" src="assets/figma-current/685b275b19cc0ef7.svg" />
+        </div>
+      </div>
+      <div style="position:absolute;left:321.52px;width:154.443px;height:154.443px;top:417px" data-node-id="1449:14192" data-name="Ellipse">
+        <img alt="" style="position:absolute;display:block;inset:0px;max-width:none;width:100%;height:100%" src="assets/figma-current/5822cd32095e0466.svg" />
+      </div>
+      <div style="position:absolute;background-color:#ff6fa3;align-content:stretch;display:flex;align-items:center;justify-content:center;left:352.41px;overflow:hidden;border-radius:30.889px;box-shadow:0px 5.616px 16.848px 0px #1f4e8c2e;width:61.777px;height:61.777px;top:447.89px" data-node-id="1449:14193" data-name="Находка · ближайшая">
+        <p style="word-break:break-word;font-family:Onest,Arial,sans-serif;font-weight:600;line-height:normal;position:relative;flex-shrink:0;font-size:28.081px;color:#fff;white-space:nowrap" data-node-id="1449:14194">
+          ?
+        </p>
+      </div>
+      <div style="position:absolute;background-color:#fff;align-content:stretch;display:flex;align-items:center;justify-content:center;left:98.28px;overflow:hidden;border-radius:30.889px;box-shadow:0px 5.616px 16.848px 0px #1f4e8c2e;width:50.545px;height:50.545px;top:351.01px" data-node-id="1449:14195" data-name="Находка">
+        <p style="word-break:break-word;font-family:Onest,Arial,sans-serif;font-weight:600;line-height:normal;position:relative;flex-shrink:0;color:#3693ff;font-size:22.464px;white-space:nowrap" data-node-id="1449:14196">
+          ?
+        </p>
+      </div>
+      <div style="position:absolute;background-color:#fff;align-content:stretch;display:flex;align-items:center;justify-content:center;left:210.61px;overflow:hidden;border-radius:30.889px;box-shadow:0px 5.616px 16.848px 0px #1f4e8c2e;width:50.545px;height:50.545px;top:421.21px" data-node-id="1449:14197" data-name="Находка">
+        <p style="word-break:break-word;font-family:Onest,Arial,sans-serif;font-weight:600;line-height:normal;position:relative;flex-shrink:0;color:#3693ff;font-size:22.464px;white-space:nowrap" data-node-id="1449:14198">
+          ?
+        </p>
+      </div>
+      <div style="position:absolute;background-color:#fff;align-content:stretch;display:flex;align-items:center;justify-content:center;left:421.21px;overflow:hidden;border-radius:30.889px;box-shadow:0px 5.616px 16.848px 0px #1f4e8c2e;width:50.545px;height:50.545px;top:308.89px" data-node-id="1449:14199" data-name="Находка">
+        <p style="word-break:break-word;font-family:Onest,Arial,sans-serif;font-weight:600;line-height:normal;position:relative;flex-shrink:0;color:#3693ff;font-size:22.464px;white-space:nowrap" data-node-id="1449:14200">
+          ?
+        </p>
+      </div>
+      <div style="position:absolute;background-color:#fff;align-content:stretch;display:flex;align-items:center;justify-content:center;left:126.36px;overflow:hidden;border-radius:30.889px;box-shadow:0px 5.616px 16.848px 0px #1f4e8c2e;width:50.545px;height:50.545px;top:659.89px" data-node-id="1449:14201" data-name="Находка">
+        <p style="word-break:break-word;font-family:Onest,Arial,sans-serif;font-weight:600;line-height:normal;position:relative;flex-shrink:0;color:#3693ff;font-size:22.464px;white-space:nowrap" data-node-id="1449:14202">
+          ?
+        </p>
+      </div>
+      <div style="position:absolute;align-content:stretch;display:flex;flex-direction:column;align-items:center;justify-content:center;left:50%;padding-bottom:16.345px;padding-top:19.07px;top:0px;width:547.571px;transform:translate(-50%,0) rotate(0deg)" data-node-id="1449:14203" data-name="Status Bar · iOS">
+        <div style="height:49.036px;position:relative;flex-shrink:0;width:100%" data-node-id="I1449:14203;1748:6230" data-name="Statusbar">
+          <div style="position:absolute;height:18.616px;right:47.25px;top:calc(50% + 0.94px);width:106.69px;transform:translate(0,-50%) rotate(0deg)" data-node-id="I1449:14203;1748:6231" data-name="Status/Pro">
+            <div style="position:absolute;inset:-0.43% 0 0 0">
+              <img alt="" style="display:block;max-width:none;width:100%;height:100%" src="assets/figma-current/1f8b8f64797b2dba.svg" />
+            </div>
+          </div>
+          <div style="position:absolute;background-color:#18191b;height:49.036px;left:calc(50% + 0.21px);border-radius:24.518px;top:calc(50% + 0.48px);width:168.903px;transform:translate(-50%,-50%) rotate(0deg)" data-node-id="I1449:14203;1748:6232" data-name="Dynamic Island" ></div>
+          <p style="word-break:break-word;position:absolute;font-family:Onest,Arial,sans-serif;line-height:normal;left:104.88px;font-style:normal;color:#18191b;font-size:23.156px;text-align:center;top:calc(50% - 12.69px);letter-spacing:-0.5448px;width:166.178px;transform:translate(-50%,0) rotate(0deg)" data-node-id="I1449:14203;1748:6233">
+            9:41
+          </p>
+        </div>
+      </div>
+      <div style="position:absolute;background-color:#fff;align-content:stretch;display:flex;gap:16.848px;height:89.858px;align-items:center;left:28.08px;overflow:hidden;padding-left:25.273px;padding-right:14.04px;border-radius:33.697px;box-shadow:0px 11.232px 33.697px 0px #1f4e8c1a;top:113.26px;width:491.41px" data-node-id="1449:14204" data-name="Шапка">
+        <div style="align-content:stretch;display:flex;flex:1 0 0;flex-direction:column;gap:2.808px;align-items:flex-start;min-width:1px;overflow:hidden;position:relative" data-node-id="1449:14205" data-name="Frame">
+          <div style="align-content:stretch;display:flex;gap:8.424px;align-items:center;overflow:hidden;position:relative;flex-shrink:0" data-node-id="1449:14206" data-name="Район · сменить">
+            <p style="word-break:break-word;font-family:Onest,Arial,sans-serif;font-weight:500;line-height:normal;position:relative;flex-shrink:0;color:#1e2330;font-size:23.868px;white-space:nowrap" data-node-id="1449:14207">
+              Басманный район
+            </p>
+          </div>
+          <p style="word-break:break-word;font-family:Onest,Arial,sans-serif;font-weight:400;line-height:normal;position:relative;flex-shrink:0;color:#596079;font-size:18.252px;white-space:nowrap" data-node-id="1449:14210">
+            Москва
+          </p>
+        </div>
+        <p style="word-break:break-word;font-family:Onest,Arial,sans-serif;font-weight:500;line-height:normal;position:relative;flex-shrink:0;color:#1e2330;font-size:25.273px;white-space:nowrap" data-node-id="1449:14216">
+          12:04
+        </p>
+        <div style="position:absolute;left:383.3px;width:22.464px;height:22.464px;top:33.7px" data-node-id="1449:14217" data-name="Frame">
+          <img alt="" style="position:absolute;display:block;inset:0px;max-width:none;width:100%;height:100%" src="assets/figma-current/5315dad48e5f3a0b.svg" />
+        </div>
+      </div>
+      <div style="position:absolute;background-color:#fff;align-content:stretch;display:flex;flex-direction:column;gap:5.616px;align-items:flex-start;left:28.08px;overflow:hidden;padding:28.081px;border-radius:39.313px;box-shadow:0px 14.04px 42.121px 0px #0d33801f;top:755.37px;width:491.41px" data-node-id="1449:14225" data-name="Карточка · рядом">
+        <div style="background-color:#ffe3ee;align-content:stretch;display:flex;height:36.505px;align-items:center;overflow:hidden;padding-left:14.04px;padding-right:16.848px;position:relative;border-radius:18.252px;flex-shrink:0" data-node-id="1449:14226" data-name="Шаг">
+          <p style="word-break:break-word;font-family:Onest,Arial,sans-serif;font-weight:600;line-height:normal;position:relative;flex-shrink:0;color:#f7559a;font-size:16.848px;white-space:nowrap" data-node-id="1449:14227">
+            Совсем близко
+          </p>
+        </div>
+        <div style="height:11.232px;position:relative;flex-shrink:0;width:1.404px" data-node-id="1449:14228" data-name="gap · шаг" ></div>
+        <p style="word-break:break-word;font-family:Onest,Arial,sans-serif;font-weight:600;line-height:normal;position:relative;flex-shrink:0;color:#1e2330;font-size:30.889px;white-space:nowrap" data-node-id="1449:14229">
+          Найди каменное лицо
+        </p>
+        <p style="word-break:break-word;font-family:Onest,Arial,sans-serif;font-weight:400;line-height:normal;position:relative;flex-shrink:0;color:#596079;font-size:21.06px;width:435.249px" data-node-id="1449:14230">
+          Осмотри фасад: над одним из входов прячется каменное лицо.
+        </p>
+        <div style="height:16.848px;position:relative;flex-shrink:0;width:1.404px" data-node-id="1449:14231" data-name="Frame" ></div>
+        <div style="align-content:stretch;display:flex;height:73.009px;align-items:center;justify-content:center;overflow:hidden;position:relative;border-radius:44.929px;flex-shrink:0;width:435.249px" data-node-id="1449:14380" data-name="Button / Primary">
+          <div aria-hidden style="position:absolute;background-color:#3693ff;inset:0px;pointer-events:none;border-radius:44.929px" ></div>
+          <p style="word-break:break-word;font-family:Onest,Arial,sans-serif;font-weight:500;line-height:normal;position:relative;flex-shrink:0;font-size:23.868px;color:#fff;white-space:nowrap" data-node-id="1449:14381">
+            Сфотографировать
+          </p>
+          <div style="position:absolute;inset:0px;pointer-events:none;border-radius:inherit;box-shadow:inset 0px 0px 42.121px 0px #ffffffb3" ></div>
+        </div>
+        <div style="background-color:#fff;border-color:#d4deeb;border-width:1.404px;border-style:solid;align-content:stretch;display:flex;height:61.777px;align-items:center;justify-content:center;overflow:hidden;position:relative;border-radius:33.697px;flex-shrink:0;width:100%" data-node-id="1449:14234" data-name="Завершить исследование">
+          <p style="word-break:break-word;font-family:Onest,Arial,sans-serif;font-weight:500;line-height:normal;position:relative;flex-shrink:0;color:#42495d;font-size:19.656px;white-space:nowrap" data-node-id="1449:14235">
+            Завершить исследование
+          </p>
+        </div>
+      </div>
+      <div style="position:absolute;background-color:#1e2330;height:7.02px;left:179.71px;border-radius:4.212px;top:1166.75px;width:188.14px" data-node-id="1449:14249" data-name="Home Indicator" ></div>
+    </div></div></div>
+<div class="film-frame" data-scene="2" style="--design-width:547.571;--design-height:1185"><div class="design-root" style="width:547.571px;height:1185px;transform:scale(0.6209240445531264)"><div style="position:relative;width:100%;height:100%;background-image:linear-gradient(to bottom,#2187ff,#98d0fe)" data-node-id="1449:14087" data-name="B07 · Открытие и контекст">
+      <div style="position:absolute;display:flex;align-items:center;justify-content:center;left:-291.3px;width:543.877px;height:543.877px;top:684.7px" data-node-id="1449:14088">
+        <div style="flex:none;transform:translate(0,0) rotate(53.56deg)">
+          <div style="position:relative;width:388.911px;height:388.911px">
+            <div style="position:absolute;inset:-72.2%">
+              <img alt="" style="display:block;max-width:none;width:100%;height:100%" src="assets/figma-current/f3628b2eaea4e9a1.svg" />
+            </div>
+          </div>
+        </div>
+      </div>
+      <div style="position:absolute;display:flex;align-items:center;justify-content:center;left:-28.41px;width:543.877px;height:543.877px;top:924.68px" data-node-id="1449:14089">
+        <div style="flex:none;transform:translate(0,0) rotate(53.56deg)">
+          <div style="position:relative;width:388.911px;height:388.911px">
+            <div style="position:absolute;inset:-72.2%">
+              <img alt="" style="display:block;max-width:none;width:100%;height:100%" src="assets/figma-current/f3628b2eaea4e9a1.svg" />
+            </div>
+          </div>
+        </div>
+      </div>
+      <div style="position:absolute;display:flex;align-items:center;justify-content:center;left:-108.78px;width:543.877px;height:543.877px;top:961.29px" data-node-id="1449:14090">
+        <div style="flex:none;transform:translate(0,0) rotate(53.56deg)">
+          <div style="position:relative;width:388.911px;height:388.911px">
+            <div style="position:absolute;inset:-108.3%">
+              <img alt="" style="display:block;max-width:none;width:100%;height:100%" src="assets/figma-current/220e65d216d6f1b4.svg" />
+            </div>
+          </div>
+        </div>
+      </div>
+      <div style="position:absolute;display:flex;align-items:center;justify-content:center;left:-313.09px;width:543.877px;height:543.877px;top:1015.52px" data-node-id="1449:14091">
+        <div style="flex:none;transform:translate(0,0) rotate(53.56deg)">
+          <div style="position:relative;width:388.911px;height:388.911px">
+            <div style="position:absolute;inset:-36.1%">
+              <img alt="" style="display:block;max-width:none;width:100%;height:100%" src="assets/figma-current/05bab6a1c3baa254.svg" />
+            </div>
+          </div>
+        </div>
+      </div>
+      <div style="position:absolute;display:flex;align-items:center;justify-content:center;left:-412.52px;width:543.877px;height:543.877px;top:256.25px" data-node-id="1449:14092">
+        <div style="flex:none;transform:translate(0,0) rotate(53.56deg)">
+          <div style="position:relative;width:388.911px;height:388.911px">
+            <div style="position:absolute;inset:-72.2%">
+              <img alt="" style="display:block;max-width:none;width:100%;height:100%" src="assets/figma-current/f3628b2eaea4e9a1.svg" />
+            </div>
+          </div>
+        </div>
+      </div>
+      <div style="position:absolute;display:flex;align-items:center;justify-content:center;left:348.9px;width:543.877px;height:543.877px;top:132.87px" data-node-id="1449:14093">
+        <div style="flex:none;transform:translate(0,0) rotate(53.56deg)">
+          <div style="position:relative;width:388.911px;height:388.911px">
+            <div style="position:absolute;inset:-72.2%">
+              <img alt="" style="display:block;max-width:none;width:100%;height:100%" src="assets/figma-current/f3628b2eaea4e9a1.svg" />
+            </div>
+          </div>
+        </div>
+      </div>
+      <div style="position:absolute;display:flex;align-items:center;justify-content:center;left:273.98px;width:543.877px;height:543.877px;top:1031.79px" data-node-id="1449:14094">
+        <div style="flex:none;transform:translate(0,0) rotate(53.56deg)">
+          <div style="position:relative;width:388.911px;height:388.911px">
+            <div style="position:absolute;inset:-36.1%">
+              <img alt="" style="display:block;max-width:none;width:100%;height:100%" src="assets/figma-current/05bab6a1c3baa254.svg" />
+            </div>
+          </div>
+        </div>
+      </div>
+      <div style="position:absolute;height:1185px;left:0px;top:0px;width:547.571px" data-node-id="1449:14095" data-name="Линия" ></div>
+      <div style="position:absolute;inset:0 0 57.23% 0;border-radius:33.697px" data-node-id="1449:14098" data-name="Фото">
+        <img alt="" style="position:absolute;inset:0px;max-width:none;object-fit:cover;pointer-events:none;border-radius:33.697px;width:100%;height:100%" src="assets/figma-current/d0b381c60d60ef7b.png" />
+      </div>
+      <div style="position:absolute;height:252.725px;left:0px;top:0px;width:547.571px;background-image:linear-gradient(to bottom,#0a142ea6,#0a142e00)" data-node-id="1449:14099" data-name="Затемнение сверху" ></div>
+      <div style="position:absolute;align-content:stretch;display:flex;flex-direction:column;align-items:center;justify-content:center;left:50%;padding-bottom:16.345px;padding-top:19.07px;top:0px;width:547.571px;transform:translate(-50%,0) rotate(0deg)" data-node-id="1449:14100" data-name="Status Bar · iOS">
+        <div style="height:49.036px;position:relative;flex-shrink:0;width:100%" data-node-id="I1449:14100;1748:6230" data-name="Statusbar">
+          <div style="position:absolute;height:18.616px;right:47.25px;top:calc(50% + 0.94px);width:106.69px;transform:translate(0,-50%) rotate(0deg)" data-node-id="I1449:14100;1748:6231" data-name="Status/Pro">
+            <div style="position:absolute;inset:-0.43% 0 0 0">
+              <img alt="" style="display:block;max-width:none;width:100%;height:100%" src="assets/figma-current/6769e3b4a1633b76.svg" />
+            </div>
+          </div>
+          <div style="position:absolute;background-color:#18191b;height:49.036px;left:calc(50% + 0.21px);border-radius:24.518px;top:calc(50% + 0.48px);width:168.903px;transform:translate(-50%,-50%) rotate(0deg)" data-node-id="I1449:14100;1748:6232" data-name="Dynamic Island" ></div>
+          <p style="word-break:break-word;position:absolute;font-family:Onest,Arial,sans-serif;line-height:normal;left:104.88px;font-style:normal;font-size:23.156px;text-align:center;color:#fff;top:calc(50% - 12.69px);letter-spacing:-0.5448px;width:166.178px;transform:translate(-50%,0) rotate(0deg)" data-node-id="I1449:14100;1748:6233">
+            9:41
+          </p>
+        </div>
+      </div>
+      <div style="position:absolute;backdrop-filter:8.424px;background-color:#ffffff40;align-content:stretch;display:flex;align-items:center;justify-content:center;left:28.08px;overflow:hidden;border-radius:28.081px;width:56.161px;height:56.161px;top:84.24px" data-node-id="1449:14101" data-name="Назад">
+        <div style="position:relative;flex-shrink:0;width:28.081px;height:28.081px" data-node-id="1449:14102" data-name="Frame">
+          <img alt="" style="position:absolute;display:block;inset:0px;max-width:none;width:100%;height:100%" src="assets/figma-current/d2420f93aee8fccc.svg" />
+        </div>
+      </div>
+      <p style="word-break:break-word;position:absolute;font-family:Onest,Arial,sans-serif;font-weight:600;line-height:normal;left:176.91px;font-size:23.868px;color:#fff;top:98.28px;white-space:nowrap" data-node-id="1449:14104">
+        Находка открыта!
+      </p>
+      <div style="position:absolute;background-color:#fbfdff;align-content:stretch;display:flex;flex-direction:column;gap:16.848px;height:734.307px;align-items:flex-start;left:0px;overflow:hidden;padding-left:28.081px;padding-right:28.081px;padding-top:33.697px;padding-bottom:33.697px;border-top-left-radius:44.929px;border-top-right-radius:44.929px;top:450.69px;width:547.571px" data-node-id="1449:14105" data-name="Нижняя панель">
+        <div style="background-color:#f7559a;align-content:stretch;display:flex;align-items:flex-start;overflow:hidden;padding-left:14.04px;padding-right:14.04px;padding-top:7.02px;padding-bottom:7.02px;position:relative;border-radius:16.848px;flex-shrink:0" data-node-id="1449:14106" data-name="Чип">
+          <p style="word-break:break-word;font-family:Onest,Arial,sans-serif;font-weight:600;line-height:normal;position:relative;flex-shrink:0;font-size:16.848px;color:#fff;white-space:nowrap" data-node-id="1449:14107">
+            Редкая находка
+          </p>
+        </div>
+        <p style="word-break:break-word;font-family:Onest,Arial,sans-serif;font-weight:500;line-height:1.12;min-width:100%;position:relative;flex-shrink:0;color:#1e2330;font-size:42.121px;width:min-content" data-node-id="1449:14109">
+          Маскарон на Покровке
+        </p>
+        <p style="word-break:break-word;font-family:Onest,Arial,sans-serif;font-weight:400;line-height:32.293px;min-width:100%;position:relative;flex-shrink:0;color:#596079;font-size:22.464px;width:min-content" data-node-id="1449:14110">
+          Такие лица украшали фасады и, по поверьям, оберегали дом от беды.
+        </p>
+        <p style="word-break:break-word;font-family:Onest,Arial,sans-serif;font-weight:500;line-height:normal;min-width:100%;position:relative;flex-shrink:0;color:#3693ff;font-size:21.06px;width:min-content;white-space:pre-wrap" data-node-id="1449:14131">Читать всю историю  →</p>
+        <div style="background-color:#fff0f5;align-content:stretch;display:flex;gap:16.848px;align-items:center;overflow:hidden;padding-left:11.232px;padding-right:22.464px;padding-top:11.232px;padding-bottom:11.232px;position:relative;border-radius:47.737px;flex-shrink:0;width:100%" data-node-id="1449:14111" data-name="Редкость · 2%">
+          <div data-node-id="1449:14112" data-name="2%" style="align-content:stretch;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative;border-radius:36.505px;box-shadow:0px 5.616px 14.04px 0px #f754994d;flex-shrink:0;width:73.009px;height:73.009px;background-image:linear-gradient(135deg, rgb(255, 147, 188) 0%, rgb(247, 85, 154) 71.429%)">
+            <p style="word-break:break-word;font-family:Onest,Arial,sans-serif;font-weight:600;line-height:normal;position:relative;flex-shrink:0;font-size:23.868px;color:#fff;white-space:nowrap" data-node-id="1449:14113">
+              2%
+            </p>
+          </div>
+          <p style="word-break:break-word;flex:1 0 0;font-family:Onest,Arial,sans-serif;font-weight:500;line-height:0;min-width:1px;position:relative;color:#1e2330;font-size:19.656px" data-node-id="1449:14114">
+            <span style="line-height:26.677px">Только 2% исследователей открыли эту находку. </span>
+            <span style="font-family:Onest,Arial,sans-serif;font-weight:600;line-height:26.677px;color:#f7559a">Ты среди них!</span>
+          </p>
+        </div>
+        <div data-node-id="1449:14115" data-name="Frame" style="align-content:stretch;display:flex;flex-direction:column;gap:14.04px;align-items:flex-start;overflow:hidden;padding-left:25.273px;padding-right:25.273px;padding-top:19.656px;padding-bottom:19.656px;position:relative;border-radius:33.697px;flex-shrink:0;width:100%;background-image:linear-gradient(156.25505897679102deg, rgb(255, 194, 61) 0%, rgb(255, 159, 46) 71.429%)">
+          <div style="align-content:stretch;display:flex;align-items:center;justify-content:space-between;overflow:hidden;position:relative;flex-shrink:0;width:100%" data-node-id="1449:14116" data-name="Верх">
+            <p style="word-break:break-word;font-family:Onest,Arial,sans-serif;font-weight:500;line-height:normal;position:relative;flex-shrink:0;font-size:19.656px;color:#fff;white-space:nowrap" data-node-id="1449:14117">
+              Коллекция «Лица на фасадах»
+            </p>
+            <div style="background-color:#ffffff4d;align-content:stretch;display:flex;height:36.505px;align-items:center;overflow:hidden;padding-left:14.04px;padding-right:14.04px;position:relative;border-radius:18.252px;flex-shrink:0" data-node-id="1449:14118" data-name="Плюс">
+              <p style="word-break:break-word;font-family:Onest,Arial,sans-serif;font-weight:600;line-height:normal;position:relative;flex-shrink:0;font-size:19.656px;color:#fff;white-space:nowrap" data-node-id="1449:14119">
+                +1
+              </p>
+            </div>
+          </div>
+          <div style="align-content:stretch;display:flex;align-items:flex-end;justify-content:space-between;overflow:hidden;position:relative;flex-shrink:0;width:100%" data-node-id="1449:14120" data-name="Счёт">
+            <p style="word-break:break-word;font-family:Onest,Arial,sans-serif;font-weight:600;line-height:normal;position:relative;flex-shrink:0;font-size:36.505px;color:#fff;letter-spacing:-3%;white-space:nowrap" data-node-id="1449:14121">
+              3 из 8 собрано
+            </p>
+          </div>
+          <div style="align-content:stretch;display:flex;gap:7.02px;align-items:flex-start;overflow:hidden;position:relative;flex-shrink:0;width:100%" data-node-id="1449:14122" data-name="Прогресс">
+            <div style="background-color:#fff;flex:1 0 0;height:11.232px;min-width:1px;position:relative;border-radius:5.616px" data-node-id="1449:14123" data-name="Rectangle" ></div>
+            <div style="background-color:#fff;flex:1 0 0;height:11.232px;min-width:1px;position:relative;border-radius:5.616px" data-node-id="1449:14124" data-name="Rectangle" ></div>
+            <div style="background-color:#fff;flex:1 0 0;height:11.232px;min-width:1px;position:relative;border-radius:5.616px" data-node-id="1449:14125" data-name="Rectangle" ></div>
+            <div style="background-color:#ffffff61;flex:1 0 0;height:11.232px;min-width:1px;position:relative;border-radius:5.616px" data-node-id="1449:14126" data-name="Rectangle" ></div>
+            <div style="background-color:#ffffff61;flex:1 0 0;height:11.232px;min-width:1px;position:relative;border-radius:5.616px" data-node-id="1449:14127" data-name="Rectangle" ></div>
+            <div style="background-color:#ffffff61;flex:1 0 0;height:11.232px;min-width:1px;position:relative;border-radius:5.616px" data-node-id="1449:14128" data-name="Rectangle" ></div>
+            <div style="background-color:#ffffff61;flex:1 0 0;height:11.232px;min-width:1px;position:relative;border-radius:5.616px" data-node-id="1449:14129" data-name="Rectangle" ></div>
+            <div style="background-color:#ffffff61;flex:1 0 0;height:11.232px;min-width:1px;position:relative;border-radius:5.616px" data-node-id="1449:14130" data-name="Rectangle" ></div>
+          </div>
+        </div>
+        <div style="align-content:stretch;display:flex;flex-direction:column;gap:11.232px;align-items:flex-start;overflow:hidden;position:relative;flex-shrink:0;width:100%" data-node-id="1449:14133" data-name="Действия">
+          <div style="align-content:stretch;display:flex;height:73.009px;align-items:center;justify-content:center;overflow:hidden;position:relative;border-radius:44.929px;flex-shrink:0;width:100%" data-node-id="1449:14386" data-name="Button / Primary">
+            <div aria-hidden style="position:absolute;background-color:#3693ff;inset:0px;pointer-events:none;border-radius:44.929px" ></div>
+            <p style="word-break:break-word;font-family:Onest,Arial,sans-serif;font-weight:500;line-height:normal;position:relative;flex-shrink:0;font-size:23.868px;color:#fff;white-space:nowrap" data-node-id="1449:14387">
+              Продолжить прогулку
+            </p>
+            <div style="position:absolute;inset:0px;pointer-events:none;border-radius:inherit;box-shadow:inset 0px 0px 42.121px 0px #ffffffb3" ></div>
+          </div>
+          <div style="align-content:stretch;display:flex;height:50.545px;align-items:center;justify-content:center;overflow:hidden;position:relative;border-radius:44.929px;flex-shrink:0;width:100%" data-node-id="1449:14138" data-name="Button / Завершить прогулку">
+            <p style="word-break:break-word;font-family:Onest,Arial,sans-serif;font-weight:500;line-height:normal;position:relative;flex-shrink:0;color:#3693ff;font-size:22.464px;white-space:nowrap" data-node-id="1449:14139">
+              Завершить прогулку
+            </p>
+          </div>
+        </div>
+      </div>
+      <div style="position:absolute;background-color:#1e2330;height:7.02px;left:179.72px;border-radius:4.212px;top:1166.75px;width:188.14px" data-node-id="1449:14140" data-name="Home Indicator" ></div>
+    </div></div></div>
+<div class="film-frame" data-scene="3" style="--design-width:547.571;--design-height:1185"><div class="design-root" style="width:547.571px;height:1185px;transform:scale(0.6209240445531264)"><div style="position:relative;width:100%;height:100%;background-image:linear-gradient(to bottom,#2187ff,#98d0fe)" data-node-id="1449:14251" data-name="B08 · Итоги прогулки">
+      <div style="position:absolute;display:flex;align-items:center;justify-content:center;left:-291.3px;width:543.877px;height:543.877px;top:684.7px" data-node-id="1449:14252">
+        <div style="flex:none;transform:translate(0,0) rotate(53.56deg)">
+          <div style="position:relative;width:388.911px;height:388.911px">
+            <div style="position:absolute;inset:-72.2%">
+              <img alt="" style="display:block;max-width:none;width:100%;height:100%" src="assets/figma-current/f3628b2eaea4e9a1.svg" />
+            </div>
+          </div>
+        </div>
+      </div>
+      <div style="position:absolute;display:flex;align-items:center;justify-content:center;left:-28.41px;width:543.877px;height:543.877px;top:924.68px" data-node-id="1449:14253">
+        <div style="flex:none;transform:translate(0,0) rotate(53.56deg)">
+          <div style="position:relative;width:388.911px;height:388.911px">
+            <div style="position:absolute;inset:-72.2%">
+              <img alt="" style="display:block;max-width:none;width:100%;height:100%" src="assets/figma-current/f3628b2eaea4e9a1.svg" />
+            </div>
+          </div>
+        </div>
+      </div>
+      <div style="position:absolute;display:flex;align-items:center;justify-content:center;left:-108.77px;width:543.877px;height:543.877px;top:961.29px" data-node-id="1449:14254">
+        <div style="flex:none;transform:translate(0,0) rotate(53.56deg)">
+          <div style="position:relative;width:388.911px;height:388.911px">
+            <div style="position:absolute;inset:-108.3%">
+              <img alt="" style="display:block;max-width:none;width:100%;height:100%" src="assets/figma-current/220e65d216d6f1b4.svg" />
+            </div>
+          </div>
+        </div>
+      </div>
+      <div style="position:absolute;display:flex;align-items:center;justify-content:center;left:-313.09px;width:543.877px;height:543.877px;top:1015.52px" data-node-id="1449:14255">
+        <div style="flex:none;transform:translate(0,0) rotate(53.56deg)">
+          <div style="position:relative;width:388.911px;height:388.911px">
+            <div style="position:absolute;inset:-36.1%">
+              <img alt="" style="display:block;max-width:none;width:100%;height:100%" src="assets/figma-current/05bab6a1c3baa254.svg" />
+            </div>
+          </div>
+        </div>
+      </div>
+      <div style="position:absolute;display:flex;align-items:center;justify-content:center;left:-412.52px;width:543.877px;height:543.877px;top:129.89px" data-node-id="1449:14256">
+        <div style="flex:none;transform:translate(0,0) rotate(53.56deg)">
+          <div style="position:relative;width:388.911px;height:388.911px">
+            <div style="position:absolute;inset:-72.2%">
+              <img alt="" style="display:block;max-width:none;width:100%;height:100%" src="assets/figma-current/f3628b2eaea4e9a1.svg" />
+            </div>
+          </div>
+        </div>
+      </div>
+      <div style="position:absolute;display:flex;align-items:center;justify-content:center;left:348.9px;width:543.877px;height:543.877px;top:6.51px" data-node-id="1449:14257">
+        <div style="flex:none;transform:translate(0,0) rotate(53.56deg)">
+          <div style="position:relative;width:388.911px;height:388.911px">
+            <div style="position:absolute;inset:-72.2%">
+              <img alt="" style="display:block;max-width:none;width:100%;height:100%" src="assets/figma-current/f3628b2eaea4e9a1.svg" />
+            </div>
+          </div>
+        </div>
+      </div>
+      <div style="position:absolute;display:flex;align-items:center;justify-content:center;left:273.98px;width:543.877px;height:543.877px;top:1031.79px" data-node-id="1449:14258">
+        <div style="flex:none;transform:translate(0,0) rotate(53.56deg)">
+          <div style="position:relative;width:388.911px;height:388.911px">
+            <div style="position:absolute;inset:-36.1%">
+              <img alt="" style="display:block;max-width:none;width:100%;height:100%" src="assets/figma-current/05bab6a1c3baa254.svg" />
+            </div>
+          </div>
+        </div>
+      </div>
+      <div style="position:absolute;height:1185px;left:0px;top:0px;width:547.571px" data-node-id="1449:14259" data-name="Линия">
+        <div style="position:absolute;height:619.698px;left:25.27px;top:150.23px;width:495.205px" data-node-id="1449:14260" data-name="hf_20261223_224531_485c0b957e8c14e385e19b29b578f01885d65078efd5d8bfee62834f0d60c548_abebd84c-93d9-430a-9128-179f30825c35 1">
+          <img alt="" style="position:absolute;inset:0px;max-width:none;object-fit:cover;pointer-events:none;width:100%;height:100%" src="assets/figma-current/61a3125677f98914.png" />
+        </div>
+      </div>
+      <div style="position:absolute;align-content:stretch;display:flex;flex-direction:column;align-items:center;justify-content:center;left:50%;padding-bottom:16.345px;padding-top:19.07px;top:0px;width:547.571px;transform:translate(-50%,0) rotate(0deg)" data-node-id="1449:14261" data-name="Status Bar · iOS">
+        <div style="height:49.036px;position:relative;flex-shrink:0;width:100%" data-node-id="I1449:14261;1748:6230" data-name="Statusbar">
+          <div style="position:absolute;height:18.616px;right:47.25px;top:calc(50% + 0.94px);width:106.69px;transform:translate(0,-50%) rotate(0deg)" data-node-id="I1449:14261;1748:6231" data-name="Status/Pro">
+            <div style="position:absolute;inset:-0.43% 0 0 0">
+              <img alt="" style="display:block;max-width:none;width:100%;height:100%" src="assets/figma-current/1f8b8f64797b2dba.svg" />
+            </div>
+          </div>
+          <div style="position:absolute;background-color:#18191b;height:49.036px;left:calc(50% + 0.21px);border-radius:24.518px;top:calc(50% + 0.48px);width:168.903px;transform:translate(-50%,-50%) rotate(0deg)" data-node-id="I1449:14261;1748:6232" data-name="Dynamic Island" ></div>
+          <p style="word-break:break-word;position:absolute;font-family:Onest,Arial,sans-serif;line-height:normal;left:104.88px;font-style:normal;color:#18191b;font-size:23.156px;text-align:center;top:calc(50% - 12.69px);letter-spacing:-0.5448px;width:166.178px;transform:translate(-50%,0) rotate(0deg)" data-node-id="I1449:14261;1748:6233">
+            9:41
+          </p>
+        </div>
+      </div>
+      <div style="position:absolute;background-color:#ffffff2e;align-content:stretch;display:flex;align-items:center;justify-content:center;left:28.08px;overflow:hidden;border-radius:28.081px;width:56.161px;height:56.161px;top:84.24px" data-node-id="1449:14262" data-name="Назад">
+        <div style="position:relative;flex-shrink:0;width:28.081px;height:28.081px" data-node-id="1449:14263" data-name="Frame">
+          <img alt="" style="position:absolute;display:block;inset:0px;max-width:none;width:100%;height:100%" src="assets/figma-current/967695f60211e89e.svg" />
+        </div>
+      </div>
+      <p style="word-break:break-word;position:absolute;font-family:Onest,Arial,sans-serif;font-weight:500;line-height:normal;left:158.65px;font-size:22.464px;color:#fff;top:98.28px;white-space:nowrap" data-node-id="1449:14265">
+        Прогулка завершена
+      </p>
+      <div style="position:absolute;background-color:#fbfdff;align-content:stretch;display:flex;flex-direction:column;gap:16.848px;align-items:flex-start;left:0px;overflow:hidden;padding-bottom:47.737px;padding-top:39.313px;padding-left:28.081px;padding-right:28.081px;border-top-left-radius:44.929px;border-top-right-radius:44.929px;top:575.65px;width:547.571px" data-node-id="1449:14266" data-name="Нижняя панель">
+        <p style="word-break:break-word;font-family:Onest,Arial,sans-serif;font-weight:500;line-height:1.12;position:relative;flex-shrink:0;color:#1e2330;font-size:42.121px;width:100%" data-node-id="1449:14267">
+          Сегодня ты заметил новое!
+        </p>
+        <div style="height:235.877px;position:relative;flex-shrink:0;width:100%" data-node-id="1449:14268" data-name="Статистика">
+          <div data-node-id="1449:14269" data-name="Находка" style="position:absolute;height:235.877px;left:0px;overflow:hidden;border-radius:36.505px;top:0px;width:238.685px;background-image:linear-gradient(135.33902467326888deg, rgb(247, 85, 154) 0%, rgb(255, 147, 188) 71.429%)">
+            <div style="position:absolute;height:235.877px;left:0px;top:0px;width:238.685px" data-node-id="1449:14270" data-name="Лента">
+              <img alt="" style="position:absolute;display:block;inset:0px;max-width:none;width:100%;height:100%" src="assets/figma-current/9954b1ded47c3f8e.svg" />
+            </div>
+            <div style="position:absolute;display:flex;align-items:center;justify-content:center;left:117.94px;width:114.175px;height:114.175px;top:5.59px" data-node-id="1449:14272">
+              <div style="flex:none;transform:translate(0,0) rotate(-8deg)">
+                <div style="background-color:#fff;overflow:hidden;position:relative;border-radius:9.828px;width:101.09px;height:101.09px" data-name="Фото">
+                  <div style="position:absolute;left:5.62px;border-radius:22.464px;width:89.858px;height:89.858px;top:5.62px" data-node-id="1449:14273" data-name="Rectangle">
+                    <img alt="" style="position:absolute;inset:0px;max-width:none;object-fit:cover;pointer-events:none;border-radius:22.464px;width:100%;height:100%" src="assets/figma-current/d0b381c60d60ef7b.png" />
+                  </div>
+                </div>
+              </div>
+            </div>
+            <p style="word-break:break-word;position:absolute;font-family:Onest,Arial,sans-serif;font-weight:600;line-height:normal;left:22.47px;font-size:73.009px;color:#fff;top:120.75px;letter-spacing:-4%;white-space:nowrap" data-node-id="1449:14274">
+              +1
+            </p>
+            <p style="word-break:break-word;position:absolute;font-family:Onest,Arial,sans-serif;font-weight:500;line-height:normal;left:22.47px;opacity:0.92;font-size:18.252px;color:#fff;top:199.37px;white-space:nowrap" data-node-id="1449:14275">
+              находка в коллекции
+            </p>
+          </div>
+          <div data-node-id="1449:14276" data-name="Время" style="word-break:break-word;position:absolute;height:110.918px;line-height:normal;left:252.72px;overflow:hidden;border-radius:33.697px;color:#fff;top:0px;width:238.685px;white-space:nowrap;background-image:linear-gradient(148.21732097914264deg, rgb(255, 194, 61) 0%, rgb(255, 159, 46) 71.429%)">
+            <p style="position:absolute;font-family:Onest,Arial,sans-serif;font-weight:600;left:22.46px;font-size:42.121px;top:16.85px" data-node-id="1449:14277">
+              24
+            </p>
+            <p style="position:absolute;font-family:Onest,Arial,sans-serif;font-weight:600;left:80.03px;font-size:21.06px;top:36.5px" data-node-id="1449:14278">
+              мин
+            </p>
+            <p style="position:absolute;font-family:Onest,Arial,sans-serif;font-weight:500;left:22.46px;opacity:0.9;font-size:16.848px;top:70.2px" data-node-id="1449:14279">
+              в пути и поисках
+            </p>
+          </div>
+          <div data-node-id="1449:14283" data-name="Расстояние" style="position:absolute;height:110.918px;left:252.72px;overflow:hidden;border-radius:33.697px;top:124.96px;width:238.685px;background-image:linear-gradient(148.21732097914264deg, rgb(199, 181, 255) 0%, rgb(143, 120, 255) 71.429%)">
+            <p style="word-break:break-word;position:absolute;font-family:Onest,Arial,sans-serif;font-weight:600;line-height:normal;left:22.46px;font-size:42.121px;color:#fff;top:16.85px;white-space:nowrap" data-node-id="1449:14284">
+              1,4
+            </p>
+            <p style="word-break:break-word;position:absolute;font-family:Onest,Arial,sans-serif;font-weight:600;line-height:normal;left:85.65px;font-size:21.06px;color:#fff;top:36.5px;white-space:nowrap" data-node-id="1449:14285">
+              км
+            </p>
+            <p style="word-break:break-word;position:absolute;font-family:Onest,Arial,sans-serif;font-weight:500;line-height:normal;left:22.46px;opacity:0.9;font-size:16.848px;color:#fff;top:70.2px;white-space:nowrap" data-node-id="1449:14286">
+              это 2 000 шагов
+            </p>
+            <div style="position:absolute;display:flex;height:83.939px;align-items:center;justify-content:center;left:150.23px;top:15.44px;width:94.923px" data-node-id="1449:14287">
+              <div style="flex:none;transform:translate(0,0) rotate(-24.77deg)">
+                <div style="height:56.161px;position:relative;width:78.626px" data-name="Маршрут">
+                  <img alt="" style="position:absolute;display:block;inset:0px;max-width:none;width:100%;height:100%" src="assets/figma-current/10bd6c93b676c67b.svg" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div style="align-content:stretch;display:flex;flex-direction:column;gap:11.232px;align-items:flex-start;overflow:hidden;position:relative;flex-shrink:0;width:100%" data-node-id="1449:14293" data-name="Действия">
+          <div style="align-content:stretch;display:flex;height:73.009px;align-items:center;justify-content:center;overflow:hidden;position:relative;border-radius:44.929px;flex-shrink:0;width:100%" data-node-id="1449:14389" data-name="Button / Primary">
+            <div aria-hidden style="position:absolute;background-color:#3693ff;inset:0px;pointer-events:none;border-radius:44.929px" ></div>
+            <p style="word-break:break-word;font-family:Onest,Arial,sans-serif;font-weight:500;line-height:normal;position:relative;flex-shrink:0;font-size:23.868px;color:#fff;white-space:nowrap" data-node-id="1449:14390">
+              Вернуться на главную
+            </p>
+            <div style="position:absolute;inset:0px;pointer-events:none;border-radius:inherit;box-shadow:inset 0px 0px 42.121px 0px #ffffffb3" ></div>
+          </div>
+          <div style="background-color:#fbfbfb;border-color:#d3dce8;border-width:1.404px;border-style:solid;align-content:stretch;display:flex;height:73.009px;align-items:center;justify-content:center;overflow:hidden;position:relative;border-radius:44.929px;flex-shrink:0;width:100%" data-node-id="1449:14296" data-name="Button / Посмотреть карту">
+            <p style="word-break:break-word;font-family:Onest,Arial,sans-serif;font-weight:500;line-height:normal;position:relative;flex-shrink:0;color:#42495d;font-size:23.868px;white-space:nowrap" data-node-id="1449:14297">
+              Посмотреть карту
+            </p>
+          </div>
+        </div>
+      </div>
+      <div style="position:absolute;background-color:#1e2330;height:7.02px;left:179.72px;border-radius:4.212px;top:1166.75px;width:188.14px" data-node-id="1449:14298" data-name="Home Indicator" ></div>
+    </div></div></div></div></div></section><section class="finds wrap" id="finds"><div class="section-top"><h2>Не просто пройти.<br>Заметить и запомнить</h2><p>Направление выбираешь ты.<br>«Сверни» помогает смотреть внимательнее.</p></div><div class="steps"><article><span>01</span><h3>Замечай неизвестное</h3><p>Выбери находку поблизости. Что скрывается за знаком вопроса, узнаешь на месте.</p></article><article><span>02</span><h3>Исследуй по-своему</h3><p>Иди в своём темпе. Подсказка поможет найти нужную деталь.</p></article><article><span>03</span><h3>Раскрывай истории</h3><p>Обнаружь объект и узнай, почему он оказался здесь и чем интересен.</p></article><article><span>04</span><h3>Собирай свой город</h3><p>Сохраняй открытия в коллекцию. Возвращайся за тем, что ещё осталось неизвестным.</p></article></div></section><section class="signup" id="early-access"><div class="signup-grid wrap"><div><span class="section-label">Скоро встретимся в городе</span><h2>У города есть<br>ещё кое-что<br>для тебя</h2><p>Оставь контакт — сообщим о запуске «Сверни!»</p></div><div class="form-card"><form id="lead-form" method="post" novalidate>
+          <fieldset class="contact-options contact-switch">
+            <legend class="sr-only">Как с тобой связаться?</legend>
             <label class="option"><input type="radio" name="channel" value="email" checked><span>Email</span></label>
             <label class="option"><input type="radio" name="channel" value="telegram"><span>Telegram</span></label>
           </fieldset>
-          <label for="contact" id="contact-label" hidden>Email</label>
+          <label for="contact" id="contact-label" class="sr-only">Email</label>
           <input id="contact" class="contact-input" type="email" name="contact" autocomplete="email" placeholder="name@example.com" maxlength="120" aria-describedby="contact-error" required>
           <span class="field-error" id="contact-error" role="alert" hidden></span>
           <div class="honeypot" aria-hidden="true"><label>Не заполнять<input name="website" tabindex="-1" autocomplete="off"></label></div>
           <label class="consent"><input type="checkbox" name="consent" value="yes" aria-describedby="consent-error" required><span>Согласен на обработку контакта для получения приглашения и сообщений о&nbsp;запуске «Сверни!».</span></label>
           <span class="field-error" id="consent-error" role="alert" hidden></span>
-          <button type="submit" class="button button-dark submit">Хочу попробовать</button>
+          <button type="submit" class="button primary submit">Жду запуска</button>
           <div class="form-status" id="form-status" role="status" aria-live="polite" hidden></div>
         </form>
-        <div class="success" id="success" tabindex="-1" hidden>
+<div class="success" id="success" tabindex="-1" hidden>
           <div class="success-mark" aria-hidden="true">✓</div>
           <h3>Ты в списке!</h3>
-          <p>Спасибо! Мы свяжемся с тобой, когда будем готовы пригласить на&nbsp;прогулку.</p>
-          <a class="success-link" href="#top">К началу страницы</a>
+          <p>Спасибо! Мы свяжемся с тобой, когда можно будет начать собирать свою коллекцию открытий.</p>
+          <a class="success-link" href="#main">К началу страницы</a>
         </div>
-        <div class="signup-visual" aria-hidden="true">
-          <img class="signup-heart" src="assets/signup-heart-transparent.png" alt="" loading="lazy" decoding="async">
-        </div>
-      </div>
-    </div>
-  </section>
-</main>
-<footer class="footer wrap">
-  <a href="#top" class="wordmark" aria-label="Сверни! На главную">Сверни<span>!</span></a>
-  <p>Проект сервиса самостоятельного исследования города</p>
-  <span>© 2026 Сверни!</span>
-</footer>
-<iframe title="Отправка заявки" name="lead-frame" id="lead-frame" hidden></iframe>
-</body>
-</html>
+</div></div></section></main><footer class="wrap"><a href="#main">Сверни!</a><span>Открытия начинаются с любопытства</span></footer><iframe title="Отправка заявки" name="lead-frame" id="lead-frame" hidden></iframe></body></html>
